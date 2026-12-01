@@ -2,6 +2,15 @@
 
 Status: **live**, **planned**, or **drafting**. Work roughly top to bottom within each section. "Sources" points at the best material in `tpd-knowledge` (RS = Remote School edited lesson, TPD = original course lesson, YT = public YouTube video).
 
+## PRIORITY (weekly SEO review, Dec 1): what writing runs take next
+Every Build-queue page is live; what's left are smaller additions to live pages. Search Console couldn't be read this week (browser not reachable), so the order follows the topic map (search interest x Marc's depth). Batch 2-3 small additions per run:
+1. **calling-the-floor** + **running-it-twice** Q&As (floor decisions final? see the rule? side bets; is running it twice collusion?). /rules/ pages with few moments; "floor" queries are rules-search traffic.
+2. **how-to-deal-texas-holdem** "What to announce (and lingo to drop)" + right-side muck. It's one of the core procedure pages, and the hub for "how to deal poker".
+3. **dealers-and-gambling** Q&A "Does dealing make you a better player?" + **talking-to-players** Q&As (first day, drunk player: the floor decides).
+4. Then **how-to-deal-omaha**, **buy-ins-and-color-ups**, **working-the-poker-bank**, **dead-hands**, **misdeals**, **mixed-games** additions (list below).
+5. Moment gaps still open after Dec 1: bomb-pots (1 moment), bad-beat-jackpots (2), running-it-twice and verbal-declarations (3 each). Add the best `{embed: yes}` moments when those pages get their additions.
+Weekly reports: `tpd-knowledge/seo/weekly/`.
+
 ## PRIORITY (Nov 17, topic map): build the highest-value topic-map items next
 **Added Nov 18 (Marc approved):** write next, in this order: ~~opening-a-poker-room~~ (live Nov 19), ~~why-dealers-get-fired~~ (live Nov 19), ~~underground-games~~ (live Nov 19), ~~women-dealers~~ (live Nov 19), taxes-on-tips (new row /career/poker-dealer-taxes-on-tips/: DRAFT ONLY, do not publish, Marc reviews Nov 28; BLOCKED Nov 19: not enough of Marc's own words, see Needs Marc's OK). See "Marc decided Nov 18" at the bottom.
 
@@ -147,6 +156,7 @@ Side pot calculator, pot-limit bet calculator, minimum-raise calculator.
 Tipped a car (YT Xue5pXFiOMs), 40 surveillance write-ups (YT UMW9Ev4gtvk), the "Never let a magician deal poker" series, opening a poker room from scratch, how to run a home game, home-game chip sets and tables (affiliate).
 
 ## Marc's review list (pages marked review: pending)
+- Dec 1 SEO review (small, fact-checked): new YouTube moments on /career/chip-runner-to-dealer/ (PLNzJ4fs4d0 48:00, fieG5mvinQs 48:20), /rules/acting-out-of-turn/ (01gCOdYtxvg 6:46, gROCpHKuXF0 29:46), /rules/exposed-cards/ (01gCOdYtxvg 1:18:48, 9l5P9EpGC90 1:21:48); internal links added on 10 pages; shorter title/descriptions on how-to-handle-chips, side-pots, how-to-deal-texas-holdem, cards-speak.
 - /deal/side-pots/ (new easiest-math, marker-chips/placement, cash-vs-tournament and rake-check sections, three Q&As, Nov 30)
 - /career/how-to-become-a-poker-dealer/ (new "coming back after years away" section, four Q&As incl. AI, online dealing, other countries, Nov 30)
 - /career/texas-card-house/ (livestream section rebuilt: how RFID tables work, what changes for the dealer, big pots and mistakes on camera, two Q&As, Nov 27)
