@@ -669,16 +669,22 @@ def main():
     by_url = {url_for(r): m for r, (m, _) in pages.items()}
 
     # Hub pages can list their section's articles with [[list SECTION]].
-    def list_section(sec):
+    def list_section(sec, group=None, numbered=False):
         items = sorted(
-            ((u, m) for u, m in by_url.items() if u.startswith(f"/{sec}/") and u != f"/{sec}/" and m.get("type") == "article"),
+            ((u, m) for u, m in by_url.items() if u.startswith(f"/{sec}/") and u != f"/{sec}/" and m.get("type") == "article"
+             and (group is None or m.get("group") == group)),
             key=lambda x: x[1].get("order", 999),
         )
-        return '<ul class="cards">' + "".join(
-            f'<li><a class="card" href="{u}"><span class="card-kicker">{e(m.get("kicker", ""))}</span>'
-            f'<span class="card-title">{e(m.get("h1", m["title"]))}</span><span class="card-dek">{e(m.get("card", m["description"]))}</span></a></li>'
-            for u, m in items
-        ) + "</ul>"
+        out = []
+        for i, (u, m) in enumerate(items, 1):
+            kicker = e(m.get("kicker", ""))
+            if numbered:
+                kicker = f'<span class="card-step">Step {i}</span> · {kicker}'
+            out.append(
+                f'<li><a class="card" href="{u}"><span class="card-kicker">{kicker}</span>'
+                f'<span class="card-title">{e(m.get("h1", m["title"]))}</span><span class="card-dek">{e(m.get("card", m["description"]))}</span></a></li>'
+            )
+        return f'<{"ol" if numbered else "ul"} class="cards">' + "".join(out) + f'</{"ol" if numbered else "ul"}>'
 
     for d in GENERATED_DIRS:
         p = os.path.join(ROOT, d)
@@ -687,7 +693,7 @@ def main():
 
     built = []
     for rel, (meta, body) in pages.items():
-        body = re.sub(r"\[\[list (\w+)\]\]", lambda m: list_section(m.group(1)), body)
+        body = re.sub(r"\[\[list (\w+)(?: (\w+))?( numbered)?\]\]", lambda m: list_section(m.group(1), m.group(2), bool(m.group(3))), body)
         built.append((build_page(rel, meta, body, by_url), meta))
 
     # Real 404 page. Without it, Cloudflare Pages serves the homepage for unknown
