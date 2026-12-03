@@ -269,3 +269,16 @@ header.site .wrap{padding-top:.75rem;padding-bottom:.75rem}
 @media (min-width:641px){header.site .brand-text{display:none}}
 @media (min-width:641px){nav.primary{gap:.95rem}}
 @media (min-width:641px) and (max-width:1050px){nav.primary{font-size:.85rem;gap:.75rem}}
+
+/* Page's top gear pick: rail card on desktop, inline box on narrow screens */
+.gear-pick{background:#fff;border:1px solid var(--line,#e2dccb);border-top:4px solid var(--gold);border-radius:12px;padding:1rem 1.1rem;font-family:var(--sans);font-size:.88rem;line-height:1.45}
+.gear-pick .kicker{font:700 .7rem var(--sans);text-transform:uppercase;letter-spacing:.1em;margin:0;color:var(--gold-2)}
+.gear-pick .pick-title{font:700 1.05rem/1.25 var(--serif);margin:.25rem 0 .5rem}
+.gear-pick p{margin:0 0 .55rem}
+.gear-pick .gear-btn{display:inline-block;margin:.2rem 0 .5rem}
+.gear-pick .pick-also{font-size:.85rem}
+.gear-pick .pick-disc{font-size:.75rem;color:#6b665a;margin:0}
+.gear-pick-rail{margin-bottom:1rem}
+.gear-pick-inline{margin:1.5rem 0}
+.gear-pick-rail{display:none}
+@media (min-width:1180px){.gear-pick-inline{display:none}.gear-pick-rail{display:block;margin-top:6.5rem}.rail-col{align-self:stretch}.gear-pick-rail + .rail{margin-top:0}}

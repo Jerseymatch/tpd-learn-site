@@ -322,7 +322,24 @@ RAIL_VIDEO = {"id": "Ljnk9aLZf2Y", "caption": "Two of my students on going from 
 RAIL_PROOF = {"text": "A student got hired as a poker dealer one hour after class.", "url": "https://www.youtube.com/watch?v=w8RLdmVwZQo"}
 
 
-def render_rail(section, campaign, hook=None, course_line=None):
+def render_gear_pick(g, where):
+    # A page's top gear pick (meta "rail_gear"): top of the rail on desktop, inline near the top on narrow screens.
+    item = GEAR[g["key"]]
+    extra = ""
+    if g.get("also"):
+        a = GEAR[g["also"]]
+        extra = (f'<p class="pick-also">Also get a <a href="{e(a["url"])}" rel="sponsored nofollow noopener" target="_blank">'
+                 f'{e(a["label"].lower())} to match</a>.</p>')
+    paras = "".join(f"<p>{x}</p>" for x in g["text"])
+    return (
+        f'<aside class="gear-pick gear-pick-{where}" aria-label="{e(g["title"])}"><p class="kicker">What I use</p>'
+        f'<p class="pick-title">{e(g["title"])}</p>{paras}'
+        f'<a class="gear-btn" href="{e(item["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(g.get("button", "See it on Amazon"))}</a>'
+        f'{extra}<p class="pick-disc">I earn a small commission if you buy through this link, at no extra cost to you.</p></aside>'
+    )
+
+
+def render_rail(section, campaign, hook=None, course_line=None, gear=None):
     hook = hook or RAIL_HOOK.get(section, "Want me to watch you deal and correct you live?")
     school = e(utm(MAIN + "/remote-dealer-school", campaign, "rail-school"))
     call = e(utm(MAIN + "/book-pathwaycall", campaign, "rail-call"))
@@ -330,6 +347,7 @@ def render_rail(section, campaign, hook=None, course_line=None):
     vid = RAIL_VIDEO["id"]
     course_line = course_line or "This guide is one lesson. The Complete Course has all 50+, in order, at your own pace."
     return (
+        '<div class="rail-col">' + (render_gear_pick(gear, "rail") if gear else "") +
         '<aside class="rail" aria-label="Learn with Marc"><div class="rail-in">'
         '<div class="rail-card rail-school">'
         '<div class="rail-who"><img src="/assets/marc.jpg" alt="Marc Shumsker" width="44" height="44" loading="lazy">'
@@ -353,7 +371,7 @@ def render_rail(section, campaign, hook=None, course_line=None):
         '<div class="rail-card rail-course"><p class="kicker">Learning on your own?</p>'
         f'<p>{e(course_line)} $79/month.</p>'
         f'<a class="rail-link" href="{course}">See the Complete Course &rarr;</a></div>'
-        '</div></aside>'
+        '</div></aside></div>'
     )
 
 
@@ -611,9 +629,12 @@ def build_page(relpath, meta, raw_body, all_pages):
         if url != "/procedure-manual/":
             body = insert_manual_box(body)
         body = insert_early_school(body, section, campaign, meta.get("rail_hook"))
+        if meta.get("rail_gear"):
+            # Narrow screens: right after the first video.
+            body = re.sub(r'(</figure>)', lambda m: m.group(1) + render_gear_pick(meta["rail_gear"], "inline"), body, count=1)
         body_html = (
             f'<div class="with-rail"><article class="article">{head}<div class="prose">{body}</div>{feedback_box(url) if url != "/procedure-manual/" else ""}{author_box()}{related}</article>'
-            f'{render_rail(section, campaign, meta.get("rail_hook"), meta.get("rail_course"))}</div>'
+            f'{render_rail(section, campaign, meta.get("rail_hook"), meta.get("rail_course"), meta.get("rail_gear"))}</div>'
         )
         art = {
             "@type": "Article",
