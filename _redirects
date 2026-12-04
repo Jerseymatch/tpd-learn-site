@@ -4,3 +4,7 @@
 /guide                        /deal/                       301
 /procedures-manual/  /procedure-manual/  301
 /procedures-manual  /procedure-manual/  301
+# TEMPORARY (Dec 4): the old truepokerdealer.com/pokerhandrankings.html (linked by wikiHow) now 301s here.
+# Until /rules/poker-hand-rankings/ is built, send visitors to the showdown guide. Remove this line when the page goes live.
+/rules/poker-hand-rankings/  /deal/the-showdown/  302
+/rules/poker-hand-rankings   /deal/the-showdown/  302

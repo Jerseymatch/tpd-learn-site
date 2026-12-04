@@ -2,6 +2,9 @@
 
 Status: **live**, **planned**, or **drafting**. Work roughly top to bottom within each section. "Sources" points at the best material in `tpd-knowledge` (RS = Remote School edited lesson, TPD = original course lesson, YT = public YouTube video).
 
+## PRIORITY (Marc, Dec 4): build /rules/poker-hand-rankings/ FIRST
+truepokerdealer.com/pokerhandrankings.html (linked by wikiHow, DR 91 and 74) now 301-redirects to learn.truepokerdealer.com/rules/poker-hand-rankings/. Until that page exists, `_redirects` sends it to /deal/the-showdown/ with a temporary 302. Build the page next (title like "Poker Hand Rankings: What Beats What, From a Casino Dealer"): sources are Marc's public TPD Lessons 15 and 16 (hand rankings, examples of poker hands; transcripts in tpd-knowledge/transcripts/TPD Course/), plus the-showdown and Mixed Nuts. When it's live, DELETE the two temporary lines at the bottom of `_redirects`. Background: claude/dr_fix_plan.md in the project (32 old URLs now redirect, set up in Ivorey Dec 4).
+
 ## PRIORITY (weekly SEO review, Dec 1): what writing runs take next
 Every Build-queue page is live; what's left are smaller additions to live pages. Search Console couldn't be read this week (browser not reachable), so the order follows the topic map (search interest x Marc's depth). Batch 2-3 small additions per run:
 1. **calling-the-floor** + **running-it-twice** Q&As (floor decisions final? see the rule? side bets; is running it twice collusion?). /rules/ pages with few moments; "floor" queries are rules-search traffic.
