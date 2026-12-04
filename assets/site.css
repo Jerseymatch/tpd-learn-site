@@ -282,3 +282,13 @@ header.site .wrap{padding-top:.75rem;padding-bottom:.75rem}
 .gear-pick-inline{margin:1.5rem 0}
 .gear-pick-rail{display:none}
 @media (min-width:1180px){.gear-pick-inline{display:none}.gear-pick-rail{display:block;margin-top:6.5rem}.rail-col{align-self:stretch}.gear-pick-rail + .rail{margin-top:0}}
+/* Tables (rules pages) and playing-card chips (hand rankings) */
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+article table,.table-wrap table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.95rem;line-height:1.45;margin:1.2rem 0}
+.table-wrap table{margin:0}
+article th,article td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--rule)}
+article thead th{background:var(--paper-2);font-weight:600;border-bottom:2px solid var(--rule)}
+.hand-ranks td.hand{white-space:nowrap}
+.pc{display:inline-block;font-family:var(--sans),"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;min-width:1.9em;padding:.15em .25em;margin:0 .12em .2em 0;border:1px solid #cfc8b8;border-radius:4px;background:#fff;color:var(--ink);font-weight:600;font-size:.9rem;text-align:center;line-height:1.2;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.pc.r{color:var(--red)}
+@media (max-width:600px){.hand-ranks td.hand{white-space:normal;min-width:7.2rem}.hand-ranks th,.hand-ranks td{padding:.5rem .45rem;font-size:.88rem}.pc{min-width:1.7em;font-size:.82rem}}
