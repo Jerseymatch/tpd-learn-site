@@ -307,7 +307,7 @@ article thead th{background:var(--paper-2);font-weight:600;border-bottom:2px sol
 .start-video .sv-video figure{margin:0}
 @media (max-width:820px){
   .hero-portrait{order:-1;max-width:128px;justify-self:start;margin-bottom:-.6rem}
-  .hero-portrait img{aspect-ratio:1/1;border-radius:50%;object-position:50% 50%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .hero-portrait img{aspect-ratio:1/1;border-radius:50%;object-position:50% 30%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
   .hero-portrait .nameplate{display:none}
   .hero-portrait::before{display:none}
   .start-video{grid-template-columns:1fr}
