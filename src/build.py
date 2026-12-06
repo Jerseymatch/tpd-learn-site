@@ -57,7 +57,7 @@ AUTHOR = {
     "name": "Marc Shumsker",
     "url": SITE + "/about/marc-shumsker/",
     "image": SITE + "/assets/marc.jpg",
-    "jobTitle": "Poker dealer, poker room shift manager and dealer trainer",
+    "jobTitle": "Founder of True Poker Dealer and Remote Dealer School; poker dealer and dealer trainer",
     "sameAs": [YT_CHANNEL, "https://instagram.com/truepokerdealer", MAIN],
 }
 
@@ -497,7 +497,7 @@ def footer():
         '<footer class="site"><div class="wrap">'
         '<div class="foot-cols">'
         '<div><p class="foot-brand">True Poker Dealer</p><p>Learn to deal poker the way real poker rooms run, taught by '
-        '<a href="/about/marc-shumsker/">Marc Shumsker</a>, a dealer, floor supervisor and shift manager who has run more than 1,000 live dealer auditions and taught more than 10,000 people to deal.</p></div>'
+        '<a href="/about/marc-shumsker/">Marc Shumsker</a>, founder of Remote Dealer School and a former poker room shift manager who ran more than 1,000 live dealer auditions and has taught more than 10,000 people to deal.</p></div>'
         f'<div><p class="foot-h">Train with Marc</p><a href="/procedure-manual/">Free procedure manual</a><a href="{e(utm(MAIN + "/freelessons", "footer", "free"))}">Free lessons</a>'
         f'<a href="{e(utm(MAIN + "/complete-course", "footer", "course"))}">The Complete Course</a>'
         f'<a href="{e(utm(MAIN + "/remote-dealer-school", "footer", "school"))}">Remote Dealer School</a></div>'
@@ -586,8 +586,8 @@ def author_box():
     return (
         '<aside class="author-box"><img src="/assets/marc.jpg" alt="Marc Shumsker" width="96" height="96" loading="lazy" onerror="this.remove()">'
         '<div><p class="ab-name">Written by Marc Shumsker</p>'
-        "<p>I started dealing in 2007 and have worked as a dealer, floor supervisor and shift manager in Washington, Florida and Texas. "
-        "As a shift manager I ran over 1,000 live dealer auditions and did the hiring. I started True Poker Dealer on YouTube in 2012, "
+        "<p>I started in casinos in 2007 and have been a dealer, a table games and poker supervisor, and a poker room shift manager, where I ran over 1,000 live dealer auditions and did the hiring. "
+        "Today I run True Poker Dealer and teach Remote Dealer School. I started True Poker Dealer on YouTube in 2012, "
         f"where my lessons now have {views_long(CHANNEL['views'])} views, and I still "
         'pick up dealing shifts in Texas. <a href="/about/marc-shumsker/">More about me</a></p></div></aside>'
     )
