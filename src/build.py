@@ -105,7 +105,7 @@ CTAS = {
     "school": {
         "kicker": "Remote Dealer School",
         "title": "Want me to watch you deal and correct you live?",
-        "body": "Small Zoom classes where I watch your hands and fix your mechanics in real time, to get you ready for your audition.",
+        "body": "8 weeks of small Zoom classes where I watch your hands and fix your mechanics in real time, with the full Complete Course included and its lessons assigned each week.",
         "button": "See Remote Dealer School",
         "url": MAIN + "/remote-dealer-school",
     },
