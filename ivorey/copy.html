@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Copy snippet</title>
+<style>body{font:16px system-ui;margin:20px}textarea{width:100%;height:60vh;font:12px monospace}button{font-size:20px;padding:12px 24px;margin:10px 0}</style></head>
+<body><p>Snippet: <b id="f"></b></p><button id="b">Copy to clipboard</button> <span id="m"></span><textarea id="t"></textarea>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'home';document.getElementById('f').textContent=f;
+fetch('/ivorey/'+f+'.html',{cache:'no-store'}).then(r=>r.text()).then(s=>{document.getElementById('t').value=s;document.getElementById('m').textContent=s.length+' characters loaded';});
+document.getElementById('b').onclick=async()=>{const t=document.getElementById('t');t.select();try{await navigator.clipboard.writeText(t.value);document.getElementById('m').textContent='Copied '+t.value.length+' characters';}catch(e){document.execCommand('copy');document.getElementById('m').textContent='Copied (fallback)';}};
+</script></body></html>
