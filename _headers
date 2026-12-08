@@ -16,3 +16,8 @@
   X-Robots-Tag: noindex
 /apps/mixed-nuts/Build/*
   Cache-Control: public, max-age=604800
+
+# Source snippets for truepokerdealer.com (Ivorey) pages, not for search
+/ivorey/*
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: *
