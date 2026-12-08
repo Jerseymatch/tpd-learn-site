@@ -6,7 +6,7 @@ Pages still in draft get a noindex line; remove DRAFT entries when they go live.
 import os
 D=os.path.dirname(os.path.abspath(__file__))
 P=lambda n:open(os.path.join(D,'parts',n)).read()
-DRAFT={'legal-shell','home','complete-course','pathway-call','freelessons','remote-dealer-school','manage','contact'}
+DRAFT=set()  # all pages live since Dec 8, 2026
 for fn in sorted(os.listdir(os.path.join(D,'parts'))):
     if not fn.endswith('.main.html'): continue
     page=fn[:-10]
