@@ -23,7 +23,7 @@ if "--names" in sys.argv:
     with open(sys.argv[sys.argv.index("--names") + 1]) as f:
         names = [n.strip() for n in f if len(n.strip()) >= 3]
 
-pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("src/", "node_modules/"))]
+pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("src/", "node_modules/", "ivorey/"))]
 for f in pages:
     h = open(f, encoding="utf-8").read()
     if "[[" in h:
