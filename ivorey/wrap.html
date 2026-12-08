@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Wrap legal page</title>
+<style>body{font:16px system-ui;margin:20px}textarea{width:100%;height:28vh;font:12px monospace}input{font-size:16px;width:60%;padding:4px}button{font-size:18px;padding:10px 20px;margin:8px 0}</style></head><body>
+<p>Title <input id="ti" value=""> Updated line <input id="up" value=""></p>
+<p>1) Paste the legal content HTML here:</p><textarea id="in"></textarea>
+<button id="go">2) Build &amp; copy</button> <span id="m"></span>
+<p>Result:</p><textarea id="out"></textarea>
+<script>
+const q=new URLSearchParams(location.search);document.getElementById('ti').value=q.get('title')||'';document.getElementById('up').value=q.get('updated')||'';
+document.getElementById('go').onclick=async()=>{const shell=await fetch('/ivorey/legal-shell.html',{cache:'no-store'}).then(r=>r.text());
+const html=shell.replace('{{TITLE}}',document.getElementById('ti').value).replace('{{UPDATED}}',document.getElementById('up').value).replace('{{CONTENT}}',document.getElementById('in').value);
+const o=document.getElementById('out');o.value=html;o.select();try{await navigator.clipboard.writeText(html);document.getElementById('m').textContent='Copied '+html.length+' characters';}catch(e){document.execCommand('copy');document.getElementById('m').textContent='Copied (fallback) '+html.length;}};
+</script></body></html>
