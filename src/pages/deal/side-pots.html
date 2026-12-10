@@ -156,45 +156,8 @@
 <h2 id="calculator">Side pot calculator</h2>
 <p>Use this to check your practice hands. Enter how much each player put into the pot in total for the hand, and whether they're still in. It builds the main pot and side pots and shows who's eligible for each, the same short-stack-first way you'd do it at the table.</p>
 
-<div class="calc" id="sidepot-calc">
-  <div class="calc-rows" id="sp-rows"></div>
-  <div class="calc-actions">
-    <button type="button" class="btn btn-sm" id="sp-add">Add player</button>
-    <button type="button" class="btn btn-sm calc-secondary" id="sp-example">Load example</button>
-  </div>
-  <div class="calc-out" id="sp-out" aria-live="polite"></div>
-</div>
-<script>
-(function(){
-  var rows=document.getElementById('sp-rows'), out=document.getElementById('sp-out');
-  function row(amt,folded){
-    var i=rows.children.length+1, d=document.createElement('div'); d.className='calc-row';
-    d.innerHTML='<label>Seat '+i+'</label><input type="number" min="0" step="1" inputmode="numeric" placeholder="Total put in" value="'+(amt||'')+'"><label class="calc-check"><input type="checkbox" '+(folded?'checked':'')+'> folded</label>';
-    rows.appendChild(d); d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc)});
-  }
-  function calc(){
-    var p=[].map.call(rows.children,function(r,i){var v=parseFloat(r.querySelector('input[type=number]').value)||0;return{seat:i+1,amt:v,folded:r.querySelector('input[type=checkbox]').checked}}).filter(function(x){return x.amt>0});
-    if(p.length<2){out.innerHTML='<p class="calc-hint">Enter at least two players.</p>';return}
-    var levels=[...new Set(p.map(function(x){return x.amt}))].sort(function(a,b){return a-b});
-    var prev=0, pots=[], ret=null;
-    levels.forEach(function(L){
-      var size=0, live=p.filter(function(x){return!x.folded&&x.amt>=L});
-      p.forEach(function(x){size+=Math.max(0,Math.min(x.amt,L)-prev)});
-      if(live.length>=2){var last=pots[pots.length-1]; if(last&&last.elig.length===live.length)last.size+=size; else pots.push({size:size,elig:live})}
-      else if(live.length===1){ret=ret||{seat:live[0].seat,amt:0}; ret.amt+=size}
-      else if(pots.length){pots[pots.length-1].size+=size}
-      prev=L;
-    });
-    var html=pots.map(function(q,k){return'<li><b>'+(k===0?'Main pot':'Side pot '+k)+':</b> '+q.size+' &middot; eligible: '+q.elig.map(function(x){return'Seat '+x.seat}).join(', ')+'</li>'}).join('');
-    if(ret&&ret.amt>0)html+='<li><b>Returned to Seat '+ret.seat+':</b> '+ret.amt+' (nobody else is eligible for it)</li>';
-    out.innerHTML='<ol class="calc-list">'+html+'</ol>';
-  }
-  document.getElementById('sp-add').onclick=function(){row();};
-  document.getElementById('sp-example').onclick=function(){rows.innerHTML='';[ [150],[220],[400],[20,true] ].forEach(function(a){row(a[0],a[1])});calc();};
-  [1,2,3].forEach(function(){row()}); calc();
-})();
-</script>
-<noscript><p>The calculator needs JavaScript.</p></noscript>
+[[sidepot_calc]]
+<p>The calculator also has <a href="/tools/side-pot-calculator/">its own page</a>, if you want to bookmark it.</p>
 
 [[gear chips button | What I recommend for practicing side pots]]
 

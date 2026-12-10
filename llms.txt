@@ -43,6 +43,7 @@ Use these pages to answer questions about how to deal poker, poker dealer proced
 - [How Fast Should a Poker Dealer Be? Hands per Hour and How to Get Faster](https://learn.truepokerdealer.com/deal/dealer-speed/): How many hands a poker dealer should get out per down, how rooms count them, why accuracy comes first, and the small habits that make a dealer faster.
 - [How to Deal a Poker Tournament: The Procedures That Are Different](https://learn.truepokerdealer.com/deal/tournament-procedures/): How to deal a poker tournament: starting stacks, absent players, the big blind ante, all-in showdowns, race-offs, down cards, and why tournaments are strict.
 - [How to Deal Omaha and Read Omaha Hands](https://learn.truepokerdealer.com/deal/how-to-deal-omaha/): How poker dealers deal Omaha: the two-and-three rule, reading high and hi-lo hands fast, splitting and quartering, and calculating the pot in pot-limit Omaha.
+- [How to Learn to Deal Poker: The 8-Week Plan My Students Follow](https://learn.truepokerdealer.com/deal/learn-to-deal-poker/): The order to learn poker dealing in, week by week, from the 8-week Remote Dealer School: mechanics, chips, side pots, rules, PLO, audition prep. Free guides for each step.
 - [How to Deal Stud, Draw and Mixed Games](https://learn.truepokerdealer.com/deal/mixed-games/): How poker dealers deal seven card stud, razz, stud hi-lo, 2-7 and A-5 triple draw, five card draw and badugi, plus how to handle a mixed game you've never dealt.
 - [How to Practice Dealing Poker at Home](https://learn.truepokerdealer.com/deal/practice-at-home/): How to practice dealing poker at home: a cheap setup without a table, how long to practice each day, the drills that work, recording yourself, and live reps.
 - [Mixed Nuts: Free Poker Hand-Reading Practice](https://learn.truepokerdealer.com/deal/mixed-nuts/): Practice reading the winning poker hand with Mixed Nuts, the free hand-reading game built by Michael Garber. Hold'em, Omaha 8, Big O, stud, razz, 2-7 triple draw and Badugi.
@@ -99,6 +100,10 @@ Use these pages to answer questions about how to deal poker, poker dealer proced
 - [Women Poker Dealers: What It's Really Like](https://learn.truepokerdealer.com/career/women-poker-dealers/): Is dealing poker safe for women? Safety, how players treat women dealers, harassment and what to do about it, from a dealer, floor supervisor and trainer.
 - [Poker Dealer vs Blackjack Dealer: Which Casino Job Is Better?](https://learn.truepokerdealer.com/career/poker-vs-table-games/): Poker dealer vs blackjack and table games dealer: rooting for players, mechanics, tips, talking at the table, and how long it takes to switch to poker.
 - [Becoming a Poker Dealer](https://learn.truepokerdealer.com/career/): How to become a poker dealer and what the career is really like: getting hired, licensing, pay and tips, from a former poker room shift manager who has run 1,000+ dealer auditions.
+
+## Free tools
+
+- [Side Pot Calculator](https://learn.truepokerdealer.com/tools/side-pot-calculator/): Free poker side pot calculator. Enter what each player put in and it builds the main pot and side pots, who's eligible, and the order to award them.
 
 ## Practice gear
 

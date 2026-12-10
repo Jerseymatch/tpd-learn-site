@@ -20,6 +20,7 @@ Shortcodes:
     [[shorts ID ID ...]]  row of vertical YouTube Shorts facades
     [[cta KEY]]           call to action block (course | school | free | call)
     [[toc]]               table of contents built from the page's <h2 id=...> headings
+    [[sidepot_calc]]      the free side pot calculator (used on /tools/side-pot-calculator/ and /deal/side-pots/)
 
 Run:  python3 src/build.py
 No third-party dependencies.
@@ -110,6 +111,60 @@ CTAS = {
         "url": MAIN + "/remote-dealer-school",
     },
 }
+
+SIDEPOT_CALC = """<div class="calc" id="sidepot-calc">
+  <div class="calc-rows" id="sp-rows"></div>
+  <div class="calc-actions">
+    <button type="button" class="btn btn-sm" id="sp-add">Add player</button>
+    <button type="button" class="btn btn-sm calc-secondary" id="sp-example">Load example</button>
+    <button type="button" class="btn btn-sm calc-secondary" id="sp-clear">Clear</button>
+  </div>
+  <div class="calc-out" id="sp-out" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var rows=document.getElementById('sp-rows'), out=document.getElementById('sp-out');
+  function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+  function seats(a){var s=a.map(function(x){return 'Seat '+x});return s.length<3?s.join(' and '):s.slice(0,-1).join(', ')+' and '+s[s.length-1]}
+  function row(amt,folded){
+    var i=rows.children.length+1, d=document.createElement('div'); d.className='calc-row';
+    d.innerHTML='<label>Seat '+i+'</label><input type="number" min="0" step="any" inputmode="decimal" aria-label="Seat '+i+' total put in" placeholder="Total put in this hand" value="'+(amt||'')+'"><label class="calc-check"><input type="checkbox" '+(folded?'checked':'')+'> folded</label>';
+    rows.appendChild(d); d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc);x.addEventListener('change',calc)});
+  }
+  function calc(){
+    var p=[].map.call(rows.children,function(r,i){var v=parseFloat(r.querySelector('input[type=number]').value)||0;return{seat:i+1,amt:Math.max(0,v),folded:r.querySelector('input[type=checkbox]').checked}}).filter(function(x){return x.amt>0});
+    if(p.length<2){out.innerHTML='<p class="calc-hint">Enter what at least two players put in.</p>';return}
+    var levels=Array.from(new Set(p.map(function(x){return x.amt}))).sort(function(a,b){return a-b});
+    var prev=0, pots=[], ret=null;
+    levels.forEach(function(L){
+      var size=0, take={}, live=p.filter(function(x){return!x.folded&&x.amt>=L});
+      p.forEach(function(x){var c=Math.max(0,Math.min(x.amt,L)-prev); if(c>0){size+=c; take[x.seat]=c}});
+      if(live.length>=2){
+        var last=pots[pots.length-1];
+        if(last&&last.elig.length===live.length){last.size+=size; for(var k in take){last.take[k]=(last.take[k]||0)+take[k]}}
+        else pots.push({size:size,elig:live,take:take});
+      } else if(live.length===1){ret=ret||{seat:live[0].seat,amt:0}; ret.amt+=size}
+      else if(pots.length){var lp=pots[pots.length-1]; lp.size+=size; for(var k2 in take){lp.take[k2]=(lp.take[k2]||0)+take[k2]}}
+      prev=L;
+    });
+    if(!pots.length){out.innerHTML='<p class="calc-hint">Only one player is still in, so there is nothing to split: the pot goes to Seat '+(ret?ret.seat:'?')+'.</p>';return}
+    var html=pots.map(function(q,k){
+      var groups={}, folded=[];
+      Object.keys(q.take).forEach(function(s){var pl=p.filter(function(x){return x.seat==s})[0]; if(pl.folded){folded.push(fmt(q.take[s])+' from folded Seat '+s)} else {var a=q.take[s]; (groups[a]=groups[a]||[]).push(+s)}});
+      var parts=Object.keys(groups).sort(function(a,b){return b-a}).map(function(a){var g=groups[a];return fmt(+a)+(g.length>1?' from each of ':' from ')+seats(g)});
+      return '<li><b>'+(k===0?'Main pot':'Side pot '+k)+': '+fmt(q.size)+'</b><br>Take '+parts.concat(folded).join(', plus ')+'.<br>Eligible: '+seats(q.elig.map(function(x){return x.seat}))+'.</li>';
+    }).join('');
+    if(ret&&ret.amt>0)html+='<li><b>Give back '+fmt(ret.amt)+' to Seat '+ret.seat+'.</b> Nobody else put in that much, so nobody else can win it.</li>';
+    var order=pots.length>1?'<p class="calc-hint">At the showdown, award the outside pot first ('+(pots.length===2?'Side pot 1':'Side pot '+(pots.length-1))+'), then work back in to the main pot.</p>':'';
+    out.innerHTML='<ol class="calc-list">'+html+'</ol>'+order;
+  }
+  document.getElementById('sp-add').onclick=function(){row();};
+  document.getElementById('sp-clear').onclick=function(){rows.innerHTML='';[1,2,3].forEach(function(){row()});calc();};
+  document.getElementById('sp-example').onclick=function(){rows.innerHTML='';[ [150],[220],[400],[20,true] ].forEach(function(a){row(a[0],a[1])});calc();};
+  [1,2,3].forEach(function(){row()}); calc();
+})();
+</script>
+<noscript><p>The calculator needs JavaScript.</p></noscript>"""
 
 e = html.escape
 
@@ -440,6 +495,7 @@ def process_body(body, campaign):
     body = re.sub(r"\[\[shorts ([\w\- ]+)\]\]", lambda m: render_shorts(m.group(1).split(), used), body)
     body = re.sub(r"\[\[cta (\w+)\]\]", lambda m: render_cta(m.group(1), campaign), body)
     body = re.sub(r"\[\[gear ([^\]]+)\]\]", lambda m: render_gear(m.group(1), campaign), body)
+    body = body.replace("[[sidepot_calc]]", SIDEPOT_CALC)
     body = body.replace("[[storefront]]", e(GEAR["_storefront"]))
     body = re.sub(r"\[\[stat (\w+)\]\]", lambda m: stat(m.group(1)), body)
     body = add_heading_ids(body)
