@@ -67,7 +67,7 @@ ORG = {
     "@id": MAIN + "/#org",
     "name": "True Poker Dealer",
     "url": MAIN,
-    "sameAs": [YT_CHANNEL, "https://instagram.com/truepokerdealer", "https://tiktok.com/truepokerdealer"],
+    "sameAs": [YT_CHANNEL, "https://instagram.com/truepokerdealer", "https://tiktok.com/@truepokerdealer"],
 }
 
 with open(os.path.join(SRC, "data", "videos.json")) as f:
@@ -101,7 +101,7 @@ CTAS = {
         "title": "Not sure where to start? Talk it through with me",
         "body": "Book a free 30-minute Poker Dealer Pathway Call and I'll give you a clear, personal roadmap toward getting hired.",
         "button": "Book a free call",
-        "url": MAIN + "/book-pathwaycall",
+        "url": MAIN + "/pathway-call",
     },
     "school": {
         "kicker": "Remote Dealer School",
@@ -397,7 +397,7 @@ def render_gear_pick(g, where):
 def render_rail(section, campaign, hook=None, course_line=None, gear=None):
     hook = hook or RAIL_HOOK.get(section, "Want me to watch you deal and correct you live?")
     school = e(utm(MAIN + "/remote-dealer-school", campaign, "rail-school"))
-    call = e(utm(MAIN + "/book-pathwaycall", campaign, "rail-call"))
+    call = e(utm(MAIN + "/pathway-call", campaign, "rail-call"))
     course = e(utm(MAIN + "/complete-course", campaign, "rail-course"))
     vid = RAIL_VIDEO["id"]
     course_line = course_line or "This guide is one lesson. The Complete Course has all 50+, in order, at your own pace."
@@ -558,7 +558,7 @@ def footer():
         f'<a href="{e(utm(MAIN + "/complete-course", "footer", "course"))}">The Complete Course</a>'
         f'<a href="{e(utm(MAIN + "/remote-dealer-school", "footer", "school"))}">Remote Dealer School</a></div>'
         f'<div><p class="foot-h">Follow</p><a href="{YT_CHANNEL}">YouTube</a><a href="https://instagram.com/truepokerdealer">Instagram</a>'
-        '<a href="https://tiktok.com/truepokerdealer">TikTok</a></div>'
+        '<a href="https://tiktok.com/@truepokerdealer">TikTok</a></div>'
         "</div>"
         '<p class="fine">As an Amazon Associate, True Poker Dealer earns from qualifying purchases. '
         f'<a href="{MAIN}/privacy-policy">Privacy</a> &middot; <a href="{MAIN}/terms-and-conditions">Terms</a> &middot; &copy; {yr} True Poker Dealer</p>'
