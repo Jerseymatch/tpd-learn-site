@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /the-complete-course-checkout
+Disallow: /complete-course-checkout
+Disallow: /remotedealerschool-checkout
+Disallow: /remote-dealer-school-checkout
+Disallow: /the-complete-course-confirmation
+Disallow: /remotedealerschool-confirmation
+Disallow: /pathway-call-booked
+Disallow: /pathway-call-confirmation
+
+Sitemap: https://truepokerdealer.com/sitemap.xml
+Sitemap: https://learn.truepokerdealer.com/sitemap.xml

@@ -1,0 +1,19 @@
+# True Poker Dealer
+
+> Online poker dealer training from Marc Shumsker, founder of True Poker Dealer and Remote Dealer School. Marc has worked in casinos since 2007 as a dealer, a table games and poker supervisor and a poker room shift manager, and ran more than 1,000 live dealer auditions. His free YouTube lessons are at youtube.com/@truepokerdealer.
+
+## Training
+
+- [Remote Dealer School](https://truepokerdealer.com/remote-dealer-school): 8 weeks of live poker dealer training with Marc on Zoom, in a small group, with real-time corrections and a mock audition. $750, or 2 payments of $375. Includes full access to the Complete Course while you're in the school.
+- [The Complete Course on How to Deal Poker](https://truepokerdealer.com/complete-course): 53 self-paced video lessons, $79/month, cancel anytime.
+- [First six lessons free](https://truepokerdealer.com/freelessons): shuffling, pitching, cutting and handling chips.
+- [Free 30-minute Pathway Call](https://truepokerdealer.com/pathway-call): talk with Marc about whether dealing is right for you and what to do next.
+- [RDS Alumni Program](https://truepokerdealer.com/alumni): $49/month for Remote Dealer School graduates.
+
+## Free guides
+
+- [How to deal poker: free step-by-step guides](https://learn.truepokerdealer.com/): procedures, rules from the dealer's seat, and how to become a poker dealer, written by Marc. Full index for AI tools: https://learn.truepokerdealer.com/llms.txt
+
+## Contact
+
+- [Contact](https://truepokerdealer.com/contact)
