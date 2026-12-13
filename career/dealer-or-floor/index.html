@@ -232,7 +232,15 @@
 </script>
 <!-- Google tag (GA4, Marc Dec 12): one account for truepokerdealer.com + learn. -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJVQFZ62"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+/* Ivorey forms post "set-sticky-contacts" to the page when someone submits. Count it once per form. */
+(function(){var sent={};window.addEventListener('message',function(e){try{
+if(e.origin!=='https://links.truepokerdealer.com'||!Array.isArray(e.data)||e.data[0]!=='set-sticky-contacts')return;
+var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(i){return i.contentWindow===e.source;})[0];
+var s=f?(f.src||f.getAttribute('data-src')||''):'';
+var n=s.indexOf('f7kFXtWyQSiKK6Suf1DN')>-1?'manual_signup':(s.indexOf('N31JbwnZpBlvpR5Fuq7o')>-1?'feedback_sent':'');
+if(n&&!sent[n]){sent[n]=1;gtag('event',n);}
+}catch(x){}});})();</script>
 </head>
 <body class="t-article">
 <a class="skip" href="#main">Skip to content</a>
