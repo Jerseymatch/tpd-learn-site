@@ -600,6 +600,9 @@ def page_shell(meta, url, body_html, schema_graph, section):
 <script type="application/ld+json">
 {ld}
 </script>
+<!-- Google tag (GA4, Marc Dec 12): one account for truepokerdealer.com + learn. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJVQFZ62"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 </head>
 <body class="t-{meta.get('type', 'page')}">
 <a class="skip" href="#main">Skip to content</a>
