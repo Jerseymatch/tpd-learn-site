@@ -312,3 +312,10 @@ article thead th{background:var(--paper-2);font-weight:600;border-bottom:2px sol
   .hero-portrait::before{display:none}
   .start-video{grid-template-columns:1fr}
 }
+/* Poker room training page */
+.rooms-hero{max-width:var(--measure);margin:1rem 0 1.5rem}
+.rooms-hero h1{margin:.3rem 0 .8rem}
+.rooms-hero .eyebrow{font:700 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rooms-form{background:#fff;border:1px solid var(--line,#e2dccb);border-radius:14px;padding:.6rem;margin:1rem 0 2rem;max-width:var(--measure)}
+.rooms-iframe{display:block;width:100%;height:900px;border:none;border-radius:10px}
+.rooms-body{max-width:760px}

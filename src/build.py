@@ -562,7 +562,7 @@ def footer():
         '<a href="/about/marc-shumsker/">Marc Shumsker</a>, founder of Remote Dealer School and a former poker room shift manager who ran more than 1,000 live dealer auditions and has taught more than 10,000 people to deal.</p></div>'
         f'<div><p class="foot-h">Train with Marc</p><a href="/procedure-manual/">Free procedure manual</a><a href="{e(utm(MAIN + "/freelessons", "footer", "free"))}">Free lessons</a>'
         f'<a href="{e(utm(MAIN + "/complete-course", "footer", "course"))}">The Complete Course</a>'
-        f'<a href="{e(utm(MAIN + "/remote-dealer-school", "footer", "school"))}">Remote Dealer School</a></div>'
+        f'<a href="{e(utm(MAIN + "/remote-dealer-school", "footer", "school"))}">Remote Dealer School</a><a href="/poker-room-training/">Training for poker rooms</a></div>'
         f'<div><p class="foot-h">Follow</p><a href="{YT_CHANNEL}">YouTube</a><a href="https://instagram.com/truepokerdealer">Instagram</a>'
         '<a href="https://tiktok.com/@truepokerdealer">TikTok</a></div>'
         "</div>"
@@ -614,7 +614,7 @@ def page_shell(meta, url, body_html, schema_graph, section):
 if(e.origin!=='https://links.truepokerdealer.com'||!Array.isArray(e.data)||e.data[0]!=='set-sticky-contacts')return;
 var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(i){{return i.contentWindow===e.source;}})[0];
 var s=f?(f.src||f.getAttribute('data-src')||''):'';
-var n=s.indexOf('f7kFXtWyQSiKK6Suf1DN')>-1?'manual_signup':(s.indexOf('N31JbwnZpBlvpR5Fuq7o')>-1?'feedback_sent':'');
+var n=s.indexOf('f7kFXtWyQSiKK6Suf1DN')>-1?'manual_signup':(s.indexOf('N31JbwnZpBlvpR5Fuq7o')>-1?'feedback_sent':(s.indexOf('C33GJa2RS6tnJJoju7ru')>-1?'poker_room_inquiry':''));
 if(n&&!sent[n]){{sent[n]=1;gtag('event',n);}}
 }}catch(x){{}}}});}})();</script>
 </head>
