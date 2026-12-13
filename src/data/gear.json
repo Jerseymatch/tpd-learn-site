@@ -1,17 +1,29 @@
 {
   "_storefront": "https://amzn.to/43cTuwf",
-  "_note": "Links and notes come from Marc's 'Materials Needed' lesson in the Complete Course (Ivorey). Affiliate tag truepokerde0c-20. Product titles verified on Amazon Nov 14, 2026.",
+  "_note": "Links and notes come from Marc's 'Materials Needed' lesson in the Complete Course (Ivorey). Affiliate tag truepokerde0c-20. Product titles verified on Amazon Nov 14, 2026. Dec 12, 2026: cards_poker, cutcard_poker, tripod and shoes added from links Marc sent (his storefront).",
   "cards": {
     "name": "Copag 1546 plastic playing cards (bridge size)",
     "label": "Cards",
     "url": "https://amzn.to/3jR7bbf",
     "note": "You need cards made for poker, which means 100% plastic. Don't practice with paper cards. Bridge size is slightly narrower, which helps if your practice surface is small."
   },
+  "cards_poker": {
+    "name": "Plastic playing cards (poker size)",
+    "label": "Cards, poker size",
+    "url": "https://link.amazon/B06NSgGzR",
+    "note": "Poker size is a little wider than bridge size. Both are used in poker rooms, and different casinos use different sizes, so it's worth practicing with both if you can. Plastic, never paper."
+  },
   "cutcard": {
     "name": "Da Vinci plastic cut cards (bridge size)",
     "label": "Cut card",
     "url": "https://amzn.to/3h0p9pJ",
     "note": "Cut cards don't come with the decks, and you can't practice the cut without one. Match the cut card to your card size. These are bridge size, to go with the cards above."
+  },
+  "cutcard_poker": {
+    "name": "Plastic cut card (poker size)",
+    "label": "Cut card, poker size",
+    "url": "https://link.amazon/B00MJihhr",
+    "note": "If your cards are poker size, get a poker-size cut card. A cut card that doesn't match your cards won't fit and looks wrong."
   },
   "felt": {
     "name": "Texas Hold'em layout felt (36\" x 72\")",
@@ -54,5 +66,17 @@
     "label": "Poker table (optional)",
     "url": "https://amzn.to/4nDdiAA",
     "note": "Optional, but it's the simplest real table. I have this exact one, and it took about 2 hours to put together. If you get it, you don't need the felt, padding or tray."
+  },
+  "tripod": {
+    "name": "Phone tripod",
+    "label": "Phone tripod",
+    "url": "https://www.amazon.com/dp/B0DKJFW6Q8?tag=truepokerde0c-20",
+    "note": "Record yourself and watch it back: it's the only way to see your own habits. In Remote Dealer School, the first day includes getting your camera and table set up."
+  },
+  "shoes": {
+    "name": "Plain black barefoot shoes",
+    "label": "Shoes (for seated poker dealers)",
+    "url": "https://www.amazon.com/dp/B0DR8DT2MC?tag=truepokerde0c-20",
+    "note": "Where the room allows sneakers, this is what I deal in. Poker dealers sit most of the shift, and my feet feel free. Check your room's dress code first, and they're not for standing table games dealers."
   }
 }
