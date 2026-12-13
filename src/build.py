@@ -302,7 +302,13 @@ def render_cta(key, campaign):
     )
 
 
+_GEAR_SEEN = set()
+
+
 def render_gear(spec, campaign):
+    # The first gear box on a page gets id="what-i-use", so intros can link straight to it.
+    gid = "" if campaign in _GEAR_SEEN else ' id="what-i-use"'
+    _GEAR_SEEN.add(campaign)
     if "|" in spec:
         keys, heading = spec.split("|", 1)
     else:
@@ -318,7 +324,7 @@ def render_gear(spec, campaign):
             f'<a class="gear-btn" href="{e(g["url"])}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li>'
         )
     return (
-        f'<aside class="gear"><p class="gear-kicker">What I use</p><p class="gear-h">{e(heading.strip())}</p>'
+        f'<aside class="gear"{gid}><p class="gear-kicker">What I use</p><p class="gear-h">{e(heading.strip())}</p>'
         f'<ul class="gear-list">{"".join(items)}</ul>'
         f'<p class="gear-disc">These are the same items I recommend to students in my course. I earn a small commission if you buy through these links, at no extra cost to you. '
         f'<a href="/gear/">See everything you need to practice at home</a>.</p></aside>'
