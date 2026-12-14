@@ -1,0 +1,41 @@
+<script>
+/* Email guard for Ivorey order forms (Dec 14, 2026, after a buyer typed an email that doesn't exist and never got his login link).
+   Adds a "Confirm email" box under each order form's email box, a short reminder, common-typo suggestions,
+   and blocks the order button until both emails match. Contact data never leaves the page. */
+(function(){
+  var TYPO={"gmial.com":"gmail.com","gamil.com":"gmail.com","gmai.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmal.com":"gmail.com","gnail.com":"gmail.com","hotmial.com":"hotmail.com","hotmail.co":"hotmail.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","icloud.co":"icloud.com","icloud.con":"icloud.com","outlook.co":"outlook.com","aol.co":"aol.com"};
+  function norm(v){return (v||"").trim().toLowerCase();}
+  function fix(v){var p=norm(v).split("@");if(p.length!==2)return null;var d=TYPO[p[1]];return d?p[0]+"@"+d:null;}
+  function setup(em){
+    if(em.dataset.tpdGuard)return; em.dataset.tpdGuard="1";
+    var wrap=document.createElement("div"); wrap.className="tpd-eg";
+    wrap.innerHTML='<p class="tpd-eg-tip">Your login link is emailed here, so please double-check it.</p>'+
+      '<input type="email" class="form-input input tpd-eg-confirm" placeholder="Confirm Email Address..." autocomplete="off" aria-label="Confirm email address">'+
+      '<p class="tpd-eg-msg" role="alert" hidden></p>';
+    em.insertAdjacentElement("afterend",wrap);
+    var cf=wrap.querySelector(".tpd-eg-confirm"), msg=wrap.querySelector(".tpd-eg-msg");
+    cf.addEventListener("paste",function(e){e.preventDefault();});
+    function show(t){msg.textContent=t;msg.hidden=!t;}
+    function check(){var a=norm(em.value),b=norm(cf.value);
+      if(!a)return "Please enter your email address.";
+      var s=fix(a); if(s)return "Did you mean "+s+"? Please fix your email address.";
+      if(a!==b)return "The two email addresses don't match. Please check them.";
+      return "";}
+    em.addEventListener("blur",function(){var s=fix(em.value);show(s?"Did you mean "+s+"?":"");});
+    cf.addEventListener("input",function(){if(!msg.hidden&&!check())show("");});
+    var sec=em.closest('[id^="section-"]')||document.body;
+    document.addEventListener("click",function(e){
+      var btn=e.target.closest&&e.target.closest(".form-btn"); if(!btn||!sec.contains(btn))return;
+      var err=check(); if(!err)return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      show(err); (norm(em.value)&&!fix(em.value)?cf:em).focus();
+    },true);
+  }
+  var css=document.createElement("style");
+  css.textContent=".tpd-eg{margin:6px 0 10px}.tpd-eg-tip{font-size:13px;color:#5b6b63;margin:0 0 6px}.tpd-eg-confirm{width:100%;box-sizing:border-box}.tpd-eg-msg{font-size:13px;color:#b3261e;font-weight:600;margin:6px 0 0}";
+  document.head.appendChild(css);
+  function scan(){document.querySelectorAll('input[name="email"]').forEach(function(em){if(document.querySelector(".form-btn"))setup(em);});}
+  var n=0,t=setInterval(function(){scan();if(++n>40)clearInterval(t);},500);
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
