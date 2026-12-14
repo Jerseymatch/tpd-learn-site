@@ -7,12 +7,13 @@
   function norm(v){return (v||"").trim().toLowerCase();}
   function fix(v){var p=norm(v).split("@");if(p.length!==2)return null;var d=TYPO[p[1]];return d?p[0]+"@"+d:null;}
   function setup(em){
-    if(em.dataset.tpdGuard)return; em.dataset.tpdGuard="1";
+    if(em._tpdWrap){if(!em._tpdWrap.isConnected)em.insertAdjacentElement("afterend",em._tpdWrap);return;}
+    em.dataset.tpdGuard="1";
     var wrap=document.createElement("div"); wrap.className="tpd-eg";
     wrap.innerHTML='<p class="tpd-eg-tip">Your login link is emailed here, so please double-check it.</p>'+
       '<input type="email" class="form-input input tpd-eg-confirm" placeholder="Confirm Email Address..." autocomplete="off" aria-label="Confirm email address">'+
       '<p class="tpd-eg-msg" role="alert" hidden></p>';
-    em.insertAdjacentElement("afterend",wrap);
+    em._tpdWrap=wrap; em.insertAdjacentElement("afterend",wrap);
     var cf=wrap.querySelector(".tpd-eg-confirm"), msg=wrap.querySelector(".tpd-eg-msg");
     cf.addEventListener("paste",function(e){e.preventDefault();});
     function show(t){msg.textContent=t;msg.hidden=!t;}
