@@ -43,6 +43,8 @@ for f in pages:
                 fails.append(f"{f}: missing asset {href}")
             continue
         p = href.strip("/")
+        if p and os.path.isfile(p):
+            continue
         if not os.path.exists(os.path.join(p, "index.html") if p else "index.html"):
             fails.append(f"{f}: broken link {href}")
     for a in re.findall(r"<a [^>]*amzn\.to[^>]*>", h):
