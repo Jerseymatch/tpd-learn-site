@@ -601,6 +601,8 @@ def page_shell(meta, url, body_html, schema_graph, section):
 {robots}{og}
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
