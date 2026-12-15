@@ -370,6 +370,8 @@ def school_when(campaign, content):
     nc = (SCHOOL.get("next_class") or "").strip()
     link = e(utm(MAIN + "/remote-dealer-school", campaign, content + "-date"))
     iso = (SCHOOL.get("next_class_iso") or "").strip()
+    if nc and iso and iso[:4] not in nc:
+        nc = f"{nc}, {iso[:4]}"
     if nc and iso:
         # site.js swaps this for the plain link once the date has passed, so it can't go stale.
         return (f'<p class="when" data-until="{e(iso)}" data-fallback="See when the next class starts &rarr;" data-href="{link}">'
@@ -475,6 +477,24 @@ def feedback_box(url):
         'something wrong, I want to hear it. I read every one.</summary>'
         f'<iframe data-src="{src}" title="Send Marc your feedback" class="feedback-iframe"></iframe></details>'
     )
+
+def faq_schema(body):
+    """FAQPage from the "Common questions" section: each H3 and the paragraphs/lists under it."""
+    m = re.search(r'<h2 id="[^"]*"[^>]*>\s*Common questions', body)
+    if not m:
+        return None
+    rest = body[m.end():]
+    end = re.search(r'<h2[ >]|\[\[cta|<div class="(?:cta|manual)', rest)
+    rest = rest[:end.start()] if end else rest
+    items = []
+    for q in re.finditer(r'<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|$)', rest, re.S):
+        text = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", " ", h)).strip()
+        qt, at = text(q.group(1)), text(q.group(2))
+        if qt and at:
+            items.append({"@type": "Question", "name": html.unescape(qt),
+                          "acceptedAnswer": {"@type": "Answer", "text": html.unescape(at)}})
+    return {"@type": "FAQPage", "mainEntity": items} if len(items) >= 2 else None
+
 
 def insert_manual_box(body):
     m = re.search(r'<h2 id="[^"]*"[^>]*>\s*Common questions', body)
@@ -725,6 +745,10 @@ def build_page(relpath, meta, raw_body, all_pages):
         if used:
             art["video"] = [video_schema(v) for v in dict.fromkeys(used)]
         graph.append(art)
+        faq = faq_schema(body)
+        if faq:
+            faq["url"] = SITE + url
+            graph.append(faq)
     else:
         if crumbs_html:
             body = crumbs_html + body
@@ -775,8 +799,19 @@ def write_llms_txt(urls):
         "",
         f"- [Free 30-minute Pathway Call]({MAIN}/pathway-call): talk to Marc about whether dealing is right for you and what to do next",
         f"- [First six lessons free]({MAIN}/freelessons): shuffling, pitching, cutting and handling chips",
-        f"- [The Complete Course on How to Deal Poker]({MAIN}/complete-course): 53 self-paced video lessons, $79/month",
-        f"- [Remote Dealer School]({MAIN}/remote-dealer-school): 8 weeks of live dealer training with Marc on Zoom",
+        f"- [The Complete Course on How to Deal Poker]({MAIN}/complete-course): 50+ self-paced video lessons, $79/month, cancel anytime",
+        f"- [Remote Dealer School]({MAIN}/remote-dealer-school): 8 weeks of live dealer training with Marc on Zoom, $750 or two payments of $375, "
+        "with the full Complete Course included",
+        "",
+        "## Quick facts (as of " + date.today().strftime("%B %Y") + ")",
+        "",
+        "- Complete Course: $79/month, cancel anytime, 50+ video lessons; the first six lessons are free.",
+        "- Remote Dealer School: 8 weeks of live small-group classes on Zoom, $750 or two payments of $375. "
+        "Students get the full Complete Course while in the school, and lessons from it are assigned each week."
+        + (f" Next class starts {SCHOOL.get('next_class')}{', ' + SCHOOL.get('next_class_iso','')[:4] if SCHOOL.get('next_class_iso') else ''}."
+           if SCHOOL.get("next_class") else ""),
+        "- Learning to deal from scratch takes about 140 focused hours (Marc has given a range of 120 to 160), usually six to eight weeks.",
+        f"- Contact: book the free 30-minute Pathway Call with Marc at {MAIN}/pathway-call.",
         "",
     ]
     for sec in ["", "deal", "rules", "career", "tools", "gear", "stories", "about"]:
