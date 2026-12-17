@@ -5,10 +5,11 @@
 
 Checks: internal links resolve, JSON-LD parses, no leftover [[shortcodes]],
 every page has a title/description/canonical, affiliate links are marked
-sponsored, and (optionally) no student names appear in any page.
+sponsored, no unlisted/private YouTube video is used (src/data/never_embed.json), and (optionally) no student names appear in any page.
 Exits non-zero on any failure.
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -22,6 +23,9 @@ names = []
 if "--names" in sys.argv:
     with open(sys.argv[sys.argv.index("--names") + 1]) as f:
         names = [n.strip() for n in f if len(n.strip()) >= 3]
+
+NEVER = set(json.load(open("src/data/never_embed.json"))["hashes"]) if os.path.exists("src/data/never_embed.json") else set()
+YT = re.compile(r'(?:embed/|/vi/|watch\?v=|youtu\.be/|data-(?:id|video|yt)="|\[\[(?:video|lite|moment|shorts) )([A-Za-z0-9_-]{11})')
 
 pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("src/", "node_modules/", "ivorey/"))]
 for f in pages:
@@ -50,6 +54,9 @@ for f in pages:
     for a in re.findall(r"<a [^>]*amzn\.to[^>]*>", h):
         if "sponsored" not in a:
             fails.append(f"{f}: affiliate link without rel=sponsored")
+    for vid in set(YT.findall(h)):
+        if hashlib.sha256(vid.encode()).hexdigest() in NEVER:
+            fails.append(f"{f}: uses an unlisted/private video ({vid}); never put those on the site")
     text = re.sub(r"<[^>]+>", " ", h)
     for n in names:
         if re.search(r"\b" + re.escape(n) + r"\b", text):
