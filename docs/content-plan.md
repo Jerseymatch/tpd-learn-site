@@ -156,7 +156,7 @@ Write the career pages below before continuing How to Deal (Omaha, mixed games).
 | Page | Slug | Status | Sources |
 |---|---|---|---|
 | How to Become a Poker Dealer | how-to-become-a-poker-dealer | live | TCH "best jobs" livestream transcript (YT eGvFZuJVUOg), RDS About, YT index moments; primary video 24xOz2Ql8GM |
-| Poker Dealer Pay & Tips | poker-dealer-salary | live | TCH "best jobs" transcript, class transcripts (Feb 4/3, Jul 8/7, Feb 4/1), Jae interview clip, YT index moments; primary video EohaVOVeYaY (no transcript), lite ZnJN9w0FpJo |
+| Poker Dealer Pay & Tips | poker-dealer-salary | live | TCH "best jobs" transcript, class transcripts (Feb 4/3, Jul 8/7, Feb 4/1), Jae interview clip, YT index moments; primary video EohaVOVeYaY (no transcript) (ZnJN9w0FpJo removed Dec 17: Marc made it unlisted, never embed) |
 | How to Pass a Poker Dealer Audition | poker-dealer-audition | live | "Preparing for your audition" 1-2 (both members-only on YT, not embedded), class transcripts, correction log, YT index moments; shorts OM6V7mqC2ws, 0WJImAdhMFE |
 | A Day in the Life of a Poker Dealer | day-in-the-life | live | Class transcripts (Apr 2026 4/23, 4/24, 5/22), YT index casino-life/dealer-health moments; primary video 1YJ1hzgqX5U (no transcript, no claims drawn); Jaz interview not in tpd-knowledge |
 | From Chip Runner to Dealer | chip-runner-to-dealer | live | Cut clips "Chip runner duties/evals/best time" (= YT pUU3vsxozKE, 5bspxNfhXoQ, U2k30asqKVc), class transcripts (Oct 10_30, Jun 7_2, Jul 7_27, others), RDS About, YT index chip-runner moments; primary video 5bspxNfhXoQ |
