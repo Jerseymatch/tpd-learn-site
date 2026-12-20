@@ -27,6 +27,9 @@ if "--names" in sys.argv:
 NEVER = set(json.load(open("src/data/never_embed.json"))["hashes"]) if os.path.exists("src/data/never_embed.json") else set()
 YT = re.compile(r'(?:embed/|/vi/|watch\?v=|youtu\.be/|data-(?:id|video|yt)="|\[\[(?:video|lite|moment|shorts) )([A-Za-z0-9_-]{11})')
 
+AMZ = json.load(open("src/data/amazon_tags.json"))["tags"] if os.path.exists("src/data/amazon_tags.json") else {}
+short_links = 0
+
 pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("src/", "node_modules/", "ivorey/"))]
 for f in pages:
     h = open(f, encoding="utf-8").read()
@@ -57,12 +60,22 @@ for f in pages:
     for vid in set(YT.findall(h)):
         if hashlib.sha256(vid.encode()).hexdigest() in NEVER:
             fails.append(f"{f}: uses an unlisted/private video ({vid}); never put those on the site")
+    slug = f.rsplit("/", 2)[-2] if f.count("/") >= 1 else ""
+    want = AMZ.get(slug)
+    for tag in re.findall(r'amazon\.com/dp/[A-Z0-9]{10}\?tag=([a-z0-9-]+)', h):
+        if want and tag != want:
+            fails.append(f"{f}: Amazon link tagged {tag}, this page's tracking ID is {want}")
+        if not want:
+            fails.append(f"{f}: Amazon link on a page with no tracking ID in src/data/amazon_tags.json")
+    short_links += len(re.findall(r'href="https://(?:amzn\.to|link\.amazon)/', h))
     text = re.sub(r"<[^>]+>", " ", h)
     for n in names:
         if re.search(r"\b" + re.escape(n) + r"\b", text):
             fails.append(f"{f}: contains student name '{n}'")
 
 print(f"Checked {len(pages)} pages.")
+if short_links:
+    print(f"Note: {short_links} Amazon short links are not yet tagged per page (add an asin to gear.json).")
 if fails:
     print("FAIL:\n  " + "\n  ".join(fails))
     sys.exit(1)

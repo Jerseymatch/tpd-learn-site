@@ -303,6 +303,19 @@ def render_cta(key, campaign):
 
 
 _GEAR_SEEN = set()
+AMZ_TAGS = json.load(open(os.path.join(SRC, "data", "amazon_tags.json"), encoding="utf-8"))["tags"]
+_PAGE = {"campaign": ""}
+
+
+def amz_url(g, campaign=None):
+    """Amazon link for a gear item, tagged with this page's own tracking ID (src/data/amazon_tags.json).
+    Items without an "asin" keep their old short link (untracked by page) until one is added."""
+    campaign = campaign or _PAGE["campaign"]
+    key = campaign.split("-", 1)[1] if campaign.split("-", 1)[0] in ("deal", "career", "rules", "about") else campaign
+    tag = AMZ_TAGS.get(key)
+    if g.get("asin") and tag:
+        return f"https://www.amazon.com/dp/{g['asin']}?tag={tag}"
+    return g["url"]
 
 
 def render_gear(spec, campaign):
@@ -321,7 +334,7 @@ def render_gear(spec, campaign):
         items.append(
             f'<li><div class="gear-txt"><span class="gear-label">{e(g["label"])}</span>'
             f'<span class="gear-name">{e(g["name"])}</span><span class="gear-note">{e(g["note"])}</span></div>'
-            f'<a class="gear-btn" href="{e(g["url"])}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li>'
+            f'<a class="gear-btn" href="{e(amz_url(g, campaign))}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li>'
         )
     return (
         f'<aside class="gear"{gid}><p class="gear-kicker">What I recommend</p><p class="gear-h">{e(heading.strip())}</p>'
@@ -391,13 +404,13 @@ def render_gear_pick(g, where):
     extra = ""
     if g.get("also"):
         a = GEAR[g["also"]]
-        extra = (f'<p class="pick-also">Also get a <a href="{e(a["url"])}" rel="sponsored nofollow noopener" target="_blank">'
+        extra = (f'<p class="pick-also">Also get a <a href="{e(amz_url(a))}" rel="sponsored nofollow noopener" target="_blank">'
                  f'{e(a["label"].lower())} to match</a>.</p>')
     paras = "".join(f"<p>{x}</p>" for x in g["text"])
     return (
         f'<aside class="gear-pick gear-pick-{where}" aria-label="{e(g["title"])}"><p class="kicker">What I use</p>'
         f'<p class="pick-title">{e(g["title"])}</p>{paras}'
-        f'<a class="gear-btn" href="{e(item["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(g.get("button", "See it on Amazon"))}</a>'
+        f'<a class="gear-btn" href="{e(amz_url(item))}" rel="sponsored nofollow noopener" target="_blank">{e(g.get("button", "See it on Amazon"))}</a>'
         f'{extra}<p class="pick-disc">I earn a small commission if you buy through this link, at no extra cost to you.</p></aside>'
     )
 
@@ -691,6 +704,7 @@ def build_page(relpath, meta, raw_body, all_pages):
     url = url_for(relpath)
     section = meta.get("section") or (url.strip("/").split("/")[0] if url != "/" else None)
     campaign = url.strip("/").replace("/", "-") or "home"
+    _PAGE["campaign"] = campaign
     body, used = process_body(raw_body, campaign)
     ptype = meta.get("type", "page")
     graph = [ORG]
