@@ -110,6 +110,8 @@ body{overflow-x:hidden}
 @media (max-width:820px){.hero-inner{grid-template-columns:1fr}}
 .section-h{font:700 1.7rem/1.2 var(--serif);margin:2.5rem 0 .4rem}
 .section-sub{color:var(--ink-2);margin:0 0 1.2rem;font-family:var(--sans);font-size:.98rem}
+.hub-overview{max-width:var(--measure)}
+.hub-overview li{margin:0 0 .6rem}
 .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
 .card{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,61,46,.12);color:var(--ink)}
