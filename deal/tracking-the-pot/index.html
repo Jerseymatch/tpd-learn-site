@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Poker Dealers Track the Pot: Dead Money &amp; Never Counting | True Poker Dealer</title>
+<meta name="description" content="How dealers know the pot without counting it: keep dead money separate, count players as you drag, multiply, and what to do when you lose track.">
+<link rel="canonical" href="https://learn.truepokerdealer.com/deal/tracking-the-pot/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Poker Dealers Track the Pot: Dead Money &amp; Never Counting | True Poker Dealer"><meta property="og:description" content="How dealers know the pot without counting it: keep dead money separate, count players as you drag, multiply, and what to do when you lose track."><meta property="og:url" content="https://learn.truepokerdealer.com/deal/tracking-the-pot/"><meta property="og:site_name" content="True Poker Dealer"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="/assets/site.css?v=e32d5fee">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://truepokerdealer.com/#org",
+   "name": "True Poker Dealer",
+   "url": "https://truepokerdealer.com",
+   "sameAs": [
+    "https://www.youtube.com/@truepokerdealer",
+    "https://instagram.com/truepokerdealer",
+    "https://tiktok.com/@truepokerdealer"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://learn.truepokerdealer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to Deal",
+     "item": "https://learn.truepokerdealer.com/deal/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Tracking the Pot",
+     "item": "https://learn.truepokerdealer.com/deal/tracking-the-pot/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "How Poker Dealers Track the Pot",
+   "description": "How dealers know the pot without counting it: keep dead money separate, count players as you drag, multiply, and what to do when you lose track.",
+   "author": {
+    "@type": "Person",
+    "name": "Marc Shumsker",
+    "url": "https://learn.truepokerdealer.com/about/marc-shumsker/",
+    "image": "https://learn.truepokerdealer.com/assets/marc.jpg",
+    "jobTitle": "Founder of True Poker Dealer and Remote Dealer School; poker dealer and dealer trainer",
+    "sameAs": [
+     "https://www.youtube.com/@truepokerdealer",
+     "https://instagram.com/truepokerdealer",
+     "https://truepokerdealer.com"
+    ]
+   },
+   "publisher": {
+    "@id": "https://truepokerdealer.com/#org"
+   },
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "mainEntityOfPage": "https://learn.truepokerdealer.com/deal/tracking-the-pot/",
+   "video": [
+    {
+     "@type": "VideoObject",
+     "name": "Practice Session Pot Limit Big Omaha 8 - Live from Texas Card House Dallas",
+     "description": "A live hands-on practice session dealing pot-limit Big O at a Texas Card House table.",
+     "thumbnailUrl": [
+      "https://i.ytimg.com/vi/hE-qf4cLrdU/hqdefault.jpg"
+     ],
+     "uploadDate": "2021-04-07T02:00:26-07:00",
+     "duration": "PT1H38M19S",
+     "embedUrl": "https://www.youtube.com/embed/hE-qf4cLrdU",
+     "contentUrl": "https://www.youtube.com/watch?v=hE-qf4cLrdU",
+     "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": {
+       "@type": "WatchAction"
+      },
+      "userInteractionCount": 1577
+     }
+    },
+    {
+     "@type": "VideoObject",
+     "name": "Live Q&A: Learning to Deal Poker From Home",
+     "description": "Live Q&A on why people fail dealer auditions, PLO pot math and building side pots in a six-way all-in.",
+     "thumbnailUrl": [
+      "https://i.ytimg.com/vi/zyIW4yquGjQ/hqdefault.jpg"
+     ],
+     "uploadDate": "2026-01-29",
+     "duration": "PT1H32M50S",
+     "embedUrl": "https://www.youtube.com/embed/zyIW4yquGjQ",
+     "contentUrl": "https://www.youtube.com/watch?v=zyIW4yquGjQ",
+     "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": {
+       "@type": "WatchAction"
+      },
+      "userInteractionCount": 306
+     }
+    },
+    {
+     "@type": "VideoObject",
+     "name": "An Open Letter to Poker Players From Poker Dealers on How to Speed Things Up.",
+     "description": "Small player habits that slow the game down, and how dealers handle checks, splashing and split pots.",
+     "thumbnailUrl": [
+      "https://i.ytimg.com/vi/XtpYIwBwKBw/hqdefault.jpg"
+     ],
+     "uploadDate": "2021-07-13T13:18:45-07:00",
+     "duration": "PT2H11M8S",
+     "embedUrl": "https://www.youtube.com/embed/XtpYIwBwKBw",
+     "contentUrl": "https://www.youtube.com/watch?v=XtpYIwBwKBw",
+     "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": {
+       "@type": "WatchAction"
+      },
+      "userInteractionCount": 942
+     }
+    },
+    {
+     "@type": "VideoObject",
+     "name": "Live Q/A From Pop's Poker Room in Richmond, VA",
+     "description": "Livestream Q&A on dealer auditions, the WSOP audition and how traveling circuit dealers work.",
+     "thumbnailUrl": [
+      "https://i.ytimg.com/vi/gppYw2y6LwM/hqdefault.jpg"
+     ],
+     "uploadDate": "2021-09-14",
+     "duration": "PT2H6M2S",
+     "embedUrl": "https://www.youtube.com/embed/gppYw2y6LwM",
+     "contentUrl": "https://www.youtube.com/watch?v=gppYw2y6LwM",
+     "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": {
+       "@type": "WatchAction"
+      },
+      "userInteractionCount": 1037
+     }
+    },
+    {
+     "@type": "VideoObject",
+     "name": "I learned to have a transparent background like PewDiePie!!! Here having fun and answering questions",
+     "description": "A Q&A on side pots, minimum raises and reopening the action, and how to split a pot.",
+     "thumbnailUrl": [
+      "https://i.ytimg.com/vi/mQoPytou8ik/hqdefault.jpg"
+     ],
+     "uploadDate": "2020-09-02T01:15:48-07:00",
+     "duration": "PT1H55M12S",
+     "embedUrl": "https://www.youtube.com/embed/mQoPytou8ik",
+     "contentUrl": "https://www.youtube.com/watch?v=mQoPytou8ik",
+     "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": {
+       "@type": "WatchAction"
+      },
+      "userInteractionCount": 318
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is dead money in poker?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Money in the pot from a player who folded: a blind that didn't call, or a player who called a bet and then folded to a raise. It's in the pot and somebody will win it, but the player who put it in can't. Dealers keep it separate until they add it to the pot."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do poker dealers know how much is in the pot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They track it as it comes in. Keep the dead money separate, count the players as you bring the bets in, multiply by the bet, and add the dead money. Do it every street. The dealer never goes into the pot to count it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can the dealer tell you how much is in the pot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In pot-limit games, yes, when a player asks. In no-limit and limit, the dealer isn't supposed to answer, because the players saw the money go in and keeping track of it is their job. That's the one player per hand rule. Some rooms let the dealer spread the pot a little so a player can see it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a folded blind count in the pot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A blind that folds is dead money, and it counts toward the pot and the rake. The one exception is in pot-limit: in most rooms, a dead small blind posted for a missed blind isn't counted when you figure a pot-size bet preflop. It counts from the flop on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What should a dealer do if they lose track of the pot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Say so, separate what you know from what you don't, count the dead money, and say the formula out loud so the table can follow. Players will usually help. If you still can't get it, call the floor. Never count the pot down in an audition."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do dealers put chips on the burn cards?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "To protect the burn cards, and as a memory trick: put the odd part of the pot (the remainder, never more than 95) on the burns and you only have to remember the round number."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should you round the pot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only at the end. Get the exact pot first, then round. In games that bet in fives, the loose change usually rounds up to the nearest five, but rooms differ, so learn your room's way."
+     }
+    }
+   ],
+   "url": "https://learn.truepokerdealer.com/deal/tracking-the-pot/"
+  }
+ ]
+}
+</script>
+<!-- Google tag (GA4, Marc Dec 12): one account for truepokerdealer.com + learn. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJVQFZ62"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+/* Ivorey forms post "set-sticky-contacts" to the page when someone submits. Count it once per form. */
+(function(){var sent={};window.addEventListener('message',function(e){try{
+if(e.origin!=='https://links.truepokerdealer.com'||!Array.isArray(e.data)||e.data[0]!=='set-sticky-contacts')return;
+var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(i){return i.contentWindow===e.source;})[0];
+var s=f?(f.src||f.getAttribute('data-src')||''):'';
+var n=s.indexOf('f7kFXtWyQSiKK6Suf1DN')>-1?'manual_signup':(s.indexOf('N31JbwnZpBlvpR5Fuq7o')>-1?'feedback_sent':(s.indexOf('C33GJa2RS6tnJJoju7ru')>-1?'poker_room_inquiry':''));
+if(n&&!sent[n]){sent[n]=1;gtag('event',n);}
+}catch(x){}});})();</script>
+</head>
+<body class="t-article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/"><img class="brand-logo" src="/assets/tpd-logo-white.png" alt="True Poker Dealer" width="284" height="96"><span class="brand-text"><small>Learn to deal poker</small></span></a><nav class="primary"><a href="/deal/" aria-current="page">How to Deal</a><a href="/career/">Becoming a Dealer</a><a href="/rules/">Poker Rules</a><a class="nav-game" href="/deal/mixed-nuts/">Hand-Reading Game <span class="nav-badge">Free</span></a><a href="/gear/">Gear</a><a href="/about/marc-shumsker/">About</a><a class="btn btn-sm" href="https://truepokerdealer.com/freelessons?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=free">Free lessons</a></nav></div></header>
+<main id="main">
+<div class="with-rail"><article class="article"><header class="article-head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/deal/">How to Deal</a></li><li aria-current="page">Tracking the Pot</li></ol></nav><h1>How Poker Dealers Track the Pot</h1><p class="dek">You're not supposed to count the pot. You're supposed to know it. Here's the method I teach for keeping track of every pot, the dead money that trips everybody up, and what to do on the day you lose the number anyway.</p><p class="byline">By <a href="/about/marc-shumsker/">Marc Shumsker</a> &middot; Updated <time datetime="2026-12-23">December 23, 2026</time> &middot; 18 min read</p></header><div class="prose"><p>How does a poker dealer know how much is in the pot? Not by counting it. A dealer tracks the pot: you keep the dead money (money from players who folded) separate, count the players as you bring the bets in, multiply, and add the two together. You do it as the money comes in, every street, so you always know the number without touching the chips in the middle.</p>
+
+<p>Every rake in every room starts with knowing the pot, and in pot-limit Omaha you need it every time someone says "pot." It's something I come back to again and again in class, because it's the first thing to go when you're multitasking. In hold'em you mostly need it for the rake. In pot-limit Omaha you need to know it at all times. Both get much easier once you have a method, and once you stop trying to remember things you're allowed to look at.</p>
+
+<figure class="video moment"><a class="vframe lite" href="https://www.youtube.com/watch?v=hE-qf4cLrdU&amp;t=1414s" data-yt="hE-qf4cLrdU" data-start="1414" aria-label="Play from 23:34: Practice Session Pot Limit Big Omaha 8 - Live from Texas Card House Dallas"><img src="https://i.ytimg.com/vi/hE-qf4cLrdU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a><figcaption>Don&#x27;t count the pot, track it: multiply as you pull the bets in <span class="dur">starts at 23:34</span></figcaption></figure>
+
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#never-count">Why you never count the middle</a></li><li><a href="#dead-money">What dead money is</a></li><li><a href="#method">The method: separate, count, multiply, combine</a></li><li><a href="#burn-card">The remainder on the burn card</a></li><li><a href="#shortcuts">Shortcuts: use the dead money to make round numbers</a></li><li><a href="#exception">The money that counts, and the one that doesn't</a></li><li><a href="#lost-track">When you lose track of the pot</a></li><li><a href="#audition">Tracking the pot in an audition</a></li><li><a href="#holdem">Do hold'em dealers need to track the pot?</a></li><li><a href="#practice">How to practice tracking the pot</a></li><li><a href="#faq">Common questions about tracking the pot</a></li><li><a href="#school">Learning this with me</a></li></ol></nav>
+
+<h2 id="never-count">Why you never count the middle</h2>
+<p>We're not supposed to count the pot, touch it, or count out the chips. There are three reasons:</p>
+<ul>
+  <li><strong>One player per hand.</strong> The money went in right in front of everybody. A player who kept track of it earned that information. If you count it out loud, or announce it before anyone asks, you're giving it to everybody. In pot-limit, you tell a player the pot when they ask. In no-limit and limit, you don't. (More in <a href="/deal/cards-speak/">cards speak and one player per hand</a>.)</li>
+  <li><strong>You don't want to touch the pot more than you have to,</strong> or draw attention to the rake.</li>
+  <li><strong>It slows the game down.</strong></li>
+</ul>
+<p>There's a fourth reason, and it's the one I care about most for students. If you build the habit of counting the pot, you'll have that habit for the rest of your life. You don't want it. So when you practice and lose the count, don't count the pot to catch up. Start over.</p>
+<p>The rake side of this, including the rule that only the called part of a bet counts toward the pot, is in <a href="/deal/rake-and-tips/#counting-the-pot">the rake guide</a>. This page is about the method itself.</p>
+
+<aside class="inline-school" aria-label="Remote Dealer School"><img src="/assets/marc.jpg" alt="Marc Shumsker" width="48" height="48" loading="lazy"><div><p><strong>If an auditioner is anything like me, they&#x27;ll say &quot;pot&quot; right away to see if you have a method for the dead money.</strong> In Remote Dealer School you deal on camera and I correct you live.</p><a href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=inline-school">See if it&rsquo;s right for you &rarr;</a></div></aside><h2 id="dead-money">What dead money is</h2>
+<p>Dead money is money a player put in and then folded without putting in the whole amount. A blind that folds. A player who called 25 and, when the action came back around with a raise, folded instead of calling the full amount. It's called dead because it's in the pot and people can win it, but it has zero chance of that player winning the pot.</p>
+<p>Strictly speaking, dead money means money folded on this betting round. You could treat the pot from the last street the same way, but you probably don't need to. The method below gives you both numbers anyway.</p>
+<p><strong>Grab it right away.</strong> When a player folds and didn't call the full amount but did put money in, get that money immediately. If you leave it in front of them, they'll take it back and act like they didn't know.</p>
+<p><strong>A folded blind is dead money too, and it counts.</strong> Four players in at a $4 limit game, plus a big blind who posted 4 and folded: that's five times 4, $20, for the rake. (There's one narrow exception in pot-limit, the dead small blind posted for a missed blind, which I cover <a href="#exception">below</a>.)</p>
+
+<h2 id="method">The method: separate, count, multiply, combine</h2>
+<p>As a dealer, there's no realistic way to remember every bit of dead money and calculate it as you go. Dead money comes in as a collection of people who folded different amounts, and it all has to turn into one number. That's why you count it. <strong>Dead money is the only part of the pot you're allowed to count.</strong> Count it with your hand if you need to. That's 100% fine.</p>
+<p>Keeping the dead money separate, and combining it only once you've combined it in your head, will change your life. It's taught in poker rooms, but it's not universally taught.</p>
+
+<h3>Set up the layout</h3>
+<ul>
+  <li><strong>The dead money goes slightly closer to you.</strong> Stack it, spread it, do anything you want so you can read it at a glance. If there's $80 of dead money, spread it so you can see it's 80 just by looking. You're not leaving it like that forever. Once the chips are in the middle, you're in control of them, and the players want to know what's there too.</li>
+  <li><strong>The called bets go just above it,</strong> a little north, not quite touching. When you look down you should see "55, plus that."</li>
+  <li><strong>The burn cards stay underneath,</strong> under the pot.</li>
+</ul>
+<p>Some students like to keep the called bets in their own separate pile as well. If that feels separate to you, that's perfect. What you don't do is stack the pot itself, all neat in the middle. That's considered unprofessional unless it's a stack-pot game.</p>
+
+<h3>At the end of each betting round</h3>
+<ol>
+  <li><strong>The dead money is already in front of you,</strong> readable.</li>
+  <li><strong>Bring in each called bet and count the players as you go:</strong> "one, two, three, four." I actually say it out loud in the PLO games. Verify each bet as you bring it in. This is the most important moment of the whole process.</li>
+  <li><strong>Tap, announce the number of players</strong> ("four players"), and burn.</li>
+  <li><strong>Do the math:</strong> players times the bet, plus the dead money.</li>
+  <li><strong>Once you have the total, push it all together.</strong></li>
+  <li><strong>If you think the pot could get complicated,</strong> put the remainder on the burn card (next section).</li>
+</ol>
+<p>Here's what that looks like: four players call 60 and there's 25 of dead money. Four times 60 is 240, plus 25 is 265. If you're using the burn card, the 65 goes on the burns and you remember 200. I call that a three-step method: know the called bets, add the dead money, put the remainder on the burn.</p>
+<p>While you're learning, it's fine to take five, ten, fifteen seconds to work it out before you bring the flop. That speeds up over time. In class, I let you do the math first. In a real game, I bring the flop immediately, keep everything organized like that, and figure it out real quick. If the first player says "pot" before I've finished, I answer with the formula, "five times 40 is 200, plus 15," and I look at the dead money. That's why you keep it separate.</p>
+<p>The stage after that is where you want to get to: bring the flop, keep the dead money separate, know the calculation, push it together and get the remainder on the burn card before anyone asks you how much the pot is. If you can get there, you're golden. It's not the expectation, though. Plenty of times I just start working it out out loud the moment someone says pot, and it feels the same to the players. Getting there is hard because you're multitasking, so the rest of your dealing has to be instinct first.</p>
+
+<figure class="video moment"><a class="vframe lite" href="https://www.youtube.com/watch?v=zyIW4yquGjQ&amp;t=2176s" data-yt="zyIW4yquGjQ" data-start="2176" aria-label="Play from 36:16: Live Q&amp;A: Learning to Deal Poker From Home"><img src="https://i.ytimg.com/vi/zyIW4yquGjQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a><figcaption>How a player can track the pot: dead money, then completed rounds <span class="dur">starts at 36:16</span></figcaption></figure>
+
+<h3>When you bring in the bets is when you calculate the pot</h3>
+<p>If a player asks how much is in there preflop and then doesn't bet, let that number go. Once the player who asked has folded, forget it and come up with the new pot number when the round is done. And don't update one running number every time a little dead money comes in. Keep it separate, because there's nothing worse than having one number, changing it to another, and then forgetting what the number was.</p>
+
+<h2 id="burn-card">The remainder on the burn card</h2>
+<p>Once you know the total, put the odd part on the burn cards and remember only the round part. If the pot is 365, put 65 on the burns and remember 300. 285: three greens and two reds on the burns. 233: a green, a red and three whites. 1,350: put the 50 there. Update it every street.</p>
+<ul>
+  <li><strong>Is it OK to take chips out of the pot for this?</strong> Yes. The remainder is never going to be more than 95. And you always keep at least one chip on the burn cards anyway, to protect them, so the remainder doubles as that chip.</li>
+  <li><strong>You can park any number you're afraid of forgetting.</strong> In a big multi-way pot, I've put 880 there. It's not as professional, but you have to do what you have to do sometimes.</li>
+  <li><strong>How often I really use it:</strong> about one out of every 50 PLO hands, when I can tell a pot is going to be a little hard, or when a conversation, an argument or a floor call might distract me.</li>
+  <li><strong>Why students should use it every time anyway:</strong> build the habit now, so it's already there later. Experienced dealers learn when they need it the hard way, once or twice.</li>
+</ul>
+<p>It's a shortcut, not a guarantee. There are definitely students who have put the remainder on the burn card and then forgotten the number of hundreds. It happens.</p>
+
+<h2 id="shortcuts">Shortcuts: use the dead money to make round numbers</h2>
+<p>Keeping track of the dead money is also a little tool in your tool belt. You can take any of that dead money and do whatever you want with it to make the math easier. Any time you can use it to fill in gaps, do it.</p>
+<ul>
+  <li><strong>Three players in for 68, with 29 dead.</strong> Take 6 of the dead money and make it three 70s: 210. That leaves 23 dead. 233.</li>
+  <li><strong>Two players in for 245, with 95 dead.</strong> Take 10 from the dead to make two 250s: 500, plus the 85 left over. 585.</li>
+  <li><strong>124 and 124, with 16 dead.</strong> Make it 125 and 125 with 14 left: 264.</li>
+  <li><strong>Four players in for 46, with 12 dead.</strong> Spread the dead money over the bets, 3 each, and it's four 49s: 196. I don't normally teach this one first. Pot-limit is hard enough to understand at the start.</li>
+</ul>
+<p>Break the big multiplications up too. 160 times 3 is 150 times 3 plus 10 times 3: 480. 330 times 4 is 300 times 4 plus 30 times 4: 1,320. 280 times 5 is 300 times 5, which is 1,500, minus 100: 1,400. When you deal four days a week, the same numbers come up so much that 55 times 4 stops being a calculation. It's just 220. And every dealer I train comes up with at least one trick of their own that I love, so be your own teacher.</p>
+
+<h3>Exact first, then round</h3>
+<p>Don't round in the middle of the calculation. Four players in for 44 with 14 dead is 176 plus 14: 190. If you round the 14 up to 15 first, you get 191, which then rounds to 195, and that's wrong. Keep all the numbers correct, figure out the pot, and only then round it.</p>
+<p>In a game where the betting goes in fives (2/5, or a 1/2 PLO game where the call is 5), round all the loose change up to the nearest five. 62 of dead money preflop (30, 30 and a folded 2) plays as 65. Rooms differ on this: some say the true pot, 423, and some round it to 425. Learn your room's way. In an audition, if they ask for the true pot, tell them you learned to round to fives and give them the true number.</p>
+
+<h2 id="exception">The money that counts, and the one that doesn't</h2>
+<ul>
+  <li><strong>The rake you've already taken still counts.</strong> It's part of the pot. If the pot is 51 including what's already in the rake, it's 51, not 50.</li>
+  <li><strong>Blinds that fold count.</strong> When a player folds and the money is in the pot area, it's part of the pot.</li>
+  <li><strong>The exception, in pot-limit: a dead small blind posted for a missed blind.</strong> When a player comes back and posts a live big blind and a dead small, most of the industry, not all of it, leaves that dead small out when you figure a pot-size bet preflop. It counts from the flop on. Tournaments do the same with the ante. I think it's counterintuitive and I think you should count it, but you don't. So put it aside, literally, then bring it into the pot after the preflop betting. My guess at the reason: they don't want to overinflate the pot. (<a href="/deal/button-and-blinds/">Button and blinds</a> covers missed blinds.)</li>
+</ul>
+
+<div class="classroom">
+  <p class="label">What I correct in class</p>
+  <h3>Forgetting what was already in the middle</h3>
+  <p>This is the classic. A student remembered the last pot-size bet, 765, and treated that as what was in the middle. But the middle was four 60s plus 25: 265. They did every bit of the math right for the thing they thought, and the final pot came out exactly 500 too high. Know what you're adding to, not just what you're adding.</p>
+  <h3>Remembering the dead money instead of keeping it</h3>
+  <p>Four players at 45 plus 5 of dead money: "185." But someone had folded 10 on that round, so it's 195. When a pot comes out $5 or $10 short, it's usually because someone tried to remember the dead money from the action instead of keeping it separate. Put it in one spot, bring the bets to another, and combine only when you add.</p>
+  <h3>A change error hiding in the pot</h3>
+  <p>When a pot is off, I ask, "Talk me through how you got there." Usually it isn't that the student can't do math. It's one slip: forgotten dead money, a bet that wasn't verified (a player already in for 110 had 315 added instead of 305), or a number from an earlier street. Make change first, then bring the money in, because if you get distracted halfway through, I promise you, you'll forget.</p>
+  <h3>Stacking the pot instead of knowing it</h3>
+  <p>A student had 30 of dead money, remembered it as 25, and lost the main pot while neatly stacking chips. Do not sacrifice knowing how much the pot is for stacking the pot.</p>
+<p class="drill"><a href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=classroom">We drill exactly this in Remote Dealer School &rarr;</a></p></div>
+
+<h2 id="lost-track">When you lose track of the pot</h2>
+<p>You will not get every single pot right, even as an experienced dealer. The goal is being able to backtrack, and not making it personal. Maybe once a week someone asks me how much is in the pot and I say, "I don't know." It's usually not the big exciting one I forget. It's the completely uninteresting one: six limpers for $5, somebody bets 20, two people call. The hardest pots to remember are the ones where nobody raised preflop. So I rebuild it from the action: "It was 20, 20, 20, plus 30. OK, it's 90."</p>
+<ol>
+  <li><strong>Say so.</strong> "I don't know, let's see." It's embarrassing and humbling, and it happens to every dealer. The show must go on. You're in the middle of a hand, you don't get to quit or start over.</li>
+  <li><strong>Separate what you know from what you don't.</strong> If you lost the main pot, pull the dead money apart and count it, since you're allowed to, then combine it with what you know.</li>
+  <li><strong>Say the formula, not just a number.</strong> "530 times five, plus 185 in here." "I don't know, 345 and 195, what is that?" is actually an answer, and someone at the table will usually say 540. If you make them wait and don't show your work, they won't trust the number anyway.</li>
+  <li><strong>Let the table help.</strong> Up to nine people saw the same action. Ask confidently: "What was that pot again? The bet was six…" In a real game, players will usually talk you through it, and if you're 5 off in a big pot, nobody's going to care.</li>
+  <li><strong>If you're stuck, count with your eyes.</strong> It's not how I want you to do it, but four greens and six reds is an answer: say what you see.</li>
+  <li><strong>Call the floor if you still can't get there.</strong> It's always OK to call the floor.</li>
+</ol>
+<p>What you're really losing, most of the time, is the action. If you forget the action, there's nothing to jog your memory, which is why announcing the number of players every street matters so much. And even when the pot is bigger than anyone's stack, don't let go of the number completely. Some places will tell you that you don't need it then, and often the exact amount doesn't matter. But people will still ask what's in there, and you have to be able to show how to get there: "1,055 times four, plus 300."</p>
+
+<figure class="video moment"><a class="vframe lite" href="https://www.youtube.com/watch?v=XtpYIwBwKBw&amp;t=5666s" data-yt="XtpYIwBwKBw" data-start="5666" aria-label="Play from 1:34:26: An Open Letter to Poker Players From Poker Dealers on How to Speed Things Up."><img src="https://i.ytimg.com/vi/XtpYIwBwKBw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a><figcaption>You don&#x27;t have to be perfect: when you lose track of the pot, stay calm <span class="dur">starts at 1:34:26</span></figcaption></figure>
+
+<h2 id="audition">Tracking the pot in an audition</h2>
+<p>If an auditioner is anything like me, they'll test you by saying "pot" immediately, to see if you can do it. A student who'd been doing really well in class once said 185 instead of 195. If that had been an audition, I'd have just learned they didn't have a technique for the dead money, and they'd have gone from crushing it to me not being sure. Have a technique. Even if it takes you 12 to 20 seconds, if you get it right, that's fine.</p>
+<p>And never count the pot down in an audition. If you're lost, ask the players how many were in, work it out, and show your work. Not knowing the pot on the first raise or after a small flop is a real problem. Being off late in a big hand is more forgivable, especially if it reads as nerves. The rest of what auditions test is in <a href="/career/poker-dealer-audition/">the audition guide</a>.</p>
+
+<figure class="video moment"><a class="vframe lite" href="https://www.youtube.com/watch?v=gppYw2y6LwM&amp;t=2800s" data-yt="gppYw2y6LwM" data-start="2800" aria-label="Play from 46:40: Live Q/A From Pop&#x27;s Poker Room in Richmond, VA"><img src="https://i.ytimg.com/vi/gppYw2y6LwM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a><figcaption>Can you fail an audition for losing track of the pot? <span class="dur">starts at 46:40</span></figcaption></figure>
+
+<h2 id="holdem">Do hold'em dealers need to track the pot?</h2>
+<p>In hold'em, you need it for the rake. Most places take a rake, so you need to know the pot at all times. In a raked limit game, tracking the pot is the real skill (see <a href="/deal/how-to-deal-limit-holdem/#tracking-the-pot">dealing limit hold'em</a>). In pot-limit Omaha, you have to know it every hand, because any player can ask for it or bet it (see <a href="/deal/how-to-deal-omaha/">dealing Omaha</a>). Hold'em dealers who never built the habit find PLO overwhelming later.</p>
+<p>What about a room that doesn't rake? Honestly, me, probably not every pot. But the professional answer is yes. You don't have to, but you don't want to relax that muscle all the way. Tracking every pot also makes you a better poker player.</p>
+
+<figure class="video moment"><a class="vframe lite" href="https://www.youtube.com/watch?v=mQoPytou8ik&amp;t=1828s" data-yt="mQoPytou8ik" data-start="1828" aria-label="Play from 30:28: I learned to have a transparent background like PewDiePie!!! Here having fun and answering questions"><img src="https://i.ytimg.com/vi/mQoPytou8ik/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a><figcaption>Do hold&#x27;em dealers need to count the pot? <span class="dur">starts at 30:28</span></figcaption></figure>
+
+<h2 id="practice">How to practice tracking the pot</h2>
+<ul>
+  <li><strong>Deal PLO hands to yourself</strong> and work out the pot before you bring the flop. Then put the remainder on the burns, and update it every street. Don't try to deal the perfect hand. Just deal.</li>
+  <li><strong>Make up the action, or have someone make it up for you,</strong> and have them distract you while you deal. Ask you what time it is. Commit to about four hands at a time.</li>
+  <li><strong>Pretend it's a 5% uncapped rake,</strong> so you have to track the pot all the way to the river in hold'em too.</li>
+  <li><strong>If you lose the count, start over.</strong> Don't count the pot to catch up, because you'll teach yourself to do that.</li>
+  <li><strong>Rebuild the hands where you got lost.</strong> Put the bets back in front of each player and replay the moment someone folded.</li>
+  <li><strong>Learn to read stacks by sight:</strong> six whites versus twelve, without counting.</li>
+</ul>
+<p>In Remote School, while one student deals PLO, everybody else types the pot into the chat. You get a lot of reps that way, even when it isn't your turn.</p>
+
+<aside class="gear" id="what-i-use"><p class="gear-kicker">What I recommend</p><p class="gear-h">What I recommend for practicing pot tracking at home</p><ul class="gear-list"><li><div class="gear-txt"><span class="gear-label">Chips</span><span class="gear-name">Trademark Poker 500-chip set (11.5g)</span><span class="gear-note">You need chips to practice just about everything. High-quality casino chips are expensive; this set gets the job done for training, and it includes a dealer button and missed blind buttons.</span></div><a class="gear-btn" href="https://amzn.to/36Zjmz8" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li><li><div class="gear-txt"><span class="gear-label">Cards</span><span class="gear-name">Copag 1546 plastic playing cards (bridge size)</span><span class="gear-note">You need cards made for poker, which means 100% plastic. Don&#x27;t practice with paper cards. Bridge size is slightly narrower, which helps if your practice surface is small.</span></div><a class="gear-btn" href="https://amzn.to/3jR7bbf" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li><li><div class="gear-txt"><span class="gear-label">Felt</span><span class="gear-name">Texas Hold&#x27;em layout felt (36&quot; x 72&quot;)</span><span class="gear-note">Any felt works. You just need enough space to practice on, laid over padding on your dining room table.</span></div><a class="gear-btn" href="https://amzn.to/3IqyN92" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></li></ul><p class="gear-disc">These are the same items I recommend to students in my course. I earn a small commission if you buy through these links, at no extra cost to you. <a href="/gear/">See everything you need to practice at home</a>.</p></aside>
+
+<aside class="cta cta-free"><p class="kicker">Start free</p><h2 id="watch-the-first-six-lessons-of-the-course-free" class="cta-title">Watch the first six lessons of the course, free</h2><p>The same lessons my paying students start with: the shuffle, the pitch, cutting and handling chips. No credit card.</p><a class="btn" href="https://truepokerdealer.com/freelessons?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=free">Watch the free lessons</a></aside>
+
+<aside class="manual-box"><img src="/assets/manual-cover.jpg" alt="" width="120" height="158" loading="lazy"><div><p class="kicker">Free download</p><p class="mb-title">Read a real poker room&rsquo;s dealer procedure manual</p><p>The manual a working room handed its dealers: house rules, dealer procedures, the rake and fills. 39 pages, free.</p><a class="btn" href="/procedure-manual/">Get the free manual</a></div></aside><h2 id="faq">Common questions about tracking the pot</h2>
+
+<h3>What is dead money in poker?</h3>
+<p>Money in the pot from a player who folded: a blind that didn't call, or a player who called a bet and then folded to a raise. It's in the pot and somebody will win it, but the player who put it in can't. Dealers keep it separate until they add it to the pot.</p>
+
+<h3>How do poker dealers know how much is in the pot?</h3>
+<p>They track it as it comes in. Keep the dead money separate, count the players as you bring the bets in, multiply by the bet, and add the dead money. Do it every street. The dealer never goes into the pot to count it.</p>
+
+<h3>Can the dealer tell you how much is in the pot?</h3>
+<p>In pot-limit games, yes, when a player asks. In no-limit and limit, the dealer isn't supposed to answer, because the players saw the money go in and keeping track of it is their job. That's the one player per hand rule. Some rooms let the dealer spread the pot a little so a player can see it.</p>
+
+<h3>Does a folded blind count in the pot?</h3>
+<p>Yes. A blind that folds is dead money, and it counts toward the pot and the rake. The one exception is in pot-limit: in most rooms, a dead small blind posted for a missed blind isn't counted when you figure a pot-size bet preflop. It counts from the flop on.</p>
+
+<h3>What should a dealer do if they lose track of the pot?</h3>
+<p>Say so, separate what you know from what you don't, count the dead money, and say the formula out loud so the table can follow. Players will usually help. If you still can't get it, call the floor. Never count the pot down in an audition.</p>
+
+<h3>Why do dealers put chips on the burn cards?</h3>
+<p>To protect the burn cards, and as a memory trick: put the odd part of the pot (the remainder, never more than 95) on the burns and you only have to remember the round number.</p>
+
+<h3>Should you round the pot?</h3>
+<p>Only at the end. Get the exact pot first, then round. In games that bet in fives, the loose change usually rounds up to the nearest five, but rooms differ, so learn your room's way.</p>
+
+<h2 id="school">Learning this with me</h2>
+<p>In Remote Dealer School, everybody says the pot, not just the student who's dealing. I'm watching for the dead money, and when a number comes out wrong, we walk back through how you got there. You also get full access to the Complete Course while you're in the school.</p>
+
+<aside class="cta cta-school"><p class="kicker">Remote Dealer School</p><h2 id="want-me-to-watch-you-deal-and-correct-you-live" class="cta-title">Want me to watch you deal and correct you live?</h2><p>8 weeks of small Zoom classes where I watch your hands and fix your mechanics in real time, with the full Complete Course included and its lessons assigned each week.</p><a class="btn" href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=school">See Remote Dealer School</a></aside>
+
+<aside class="cta cta-course"><p class="kicker">The Complete Course</p><h2 id="every-procedure-in-order-at-your-own-pace" class="cta-title">Every procedure, in order, at your own pace</h2><p>50+ lessons covering everything a poker room expects you to know on day one. It&#x27;s the course I built so I could stop re-training new hires in the back of the house. $79/month, cancel any time.</p><a class="btn" href="https://truepokerdealer.com/complete-course?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=course">See the Complete Course</a></aside>
+</div><details class="feedback-box"><summary><span class="kicker">Deal it differently where you work?</span><strong>Tell me what you see differently.</strong> Rooms do things their own way, and if you think I got something wrong, I want to hear it. I read every one.</summary><iframe data-src="https://links.truepokerdealer.com/widget/form/N31JbwnZpBlvpR5Fuq7o?feedback_page=/deal/tracking-the-pot/" title="Send Marc your feedback" class="feedback-iframe"></iframe></details><aside class="author-box"><img src="/assets/marc.jpg" alt="Marc Shumsker" width="96" height="96" loading="lazy" onerror="this.remove()"><div><p class="ab-name">Written by Marc Shumsker</p><p>I started in casinos in 2007 and have been a dealer, a table games and poker supervisor, and a poker room shift manager, where I ran over 1,000 live dealer auditions and did the hiring. Today I run True Poker Dealer and teach Remote Dealer School. I started True Poker Dealer on YouTube in 2012, where my lessons now have over 5 million views, and I still pick up dealing shifts in Texas. <a href="/about/marc-shumsker/">More about me</a></p></div></aside><nav class="related"><p class="rel-title">Keep going</p><ul><li><a href="/deal/rake-and-tips/">Rake, Promo Drop &amp; Tips</a></li><li><a href="/deal/how-to-deal-omaha/">How to Deal Omaha and Read Omaha Hands</a></li><li><a href="/deal/how-to-deal-limit-holdem/">How to Deal Limit Hold&#x27;em</a></li><li><a href="/deal/flop-turn-river/">How to Bring the Flop, Turn and River</a></li></ul></nav></article><div class="rail-col"><aside class="rail" aria-label="Learn with Marc"><div class="rail-in"><div class="rail-card rail-school"><div class="rail-who"><img src="/assets/marc.jpg" alt="Marc Shumsker" width="44" height="44" loading="lazy"><p><strong>Marc Shumsker</strong><span>5M+ YouTube views since 2012</span><span>10,000+ dealers trained</span></p></div><p class="rail-title">If an auditioner is anything like me, they&#x27;ll say &quot;pot&quot; right away to see if you have a method for the dead money.</p><p class="rail-what">That&rsquo;s what <strong>Remote Dealer School</strong> is: my live class on Zoom.</p><ul class="rail-list"><li>8 weeks, in a small group, live with me</li><li>You deal on camera and I correct you in real time</li><li>Every class is recorded, so you can rewatch your corrections</li><li>The last week covers getting hired</li></ul><a class="vframe rail-vid" href="https://www.youtube.com/watch?v=Ljnk9aLZf2Y" data-yt="Ljnk9aLZf2Y" data-modal aria-label="Play: Two of my students on going from class to dealing WSOP Circuit events"><img src="https://i.ytimg.com/vi/Ljnk9aLZf2Y/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true"></span></a><p class="rail-vcap"><strong>Watch:</strong> Two of my students on going from class to dealing WSOP Circuit events</p><p class="when" data-until="2027-01-11" data-fallback="See when the next class starts &rarr;" data-href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=rail-date">Next class starts <strong>January 11, 2027</strong>. <a href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=rail-date">Details</a></p><a class="btn btn-block" href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=rail-school">See if it&rsquo;s right for me</a><p class="rail-call">Not sure yet? <a href="https://truepokerdealer.com/pathway-call?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=rail-call">Book a free call with me</a></p><p class="rail-proof"><a href="https://www.youtube.com/watch?v=w8RLdmVwZQo">A student got hired as a poker dealer one hour after class.</a></p></div><div class="rail-card rail-course"><p class="kicker">Learning on your own?</p><p>This guide is one lesson. The Complete Course has all 50+, in order, at your own pace. $79/month.</p><a class="rail-link" href="https://truepokerdealer.com/complete-course?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=deal-tracking-the-pot&amp;utm_content=rail-course">See the Complete Course &rarr;</a></div></div></aside></div></div>
+</main>
+<footer class="site"><div class="wrap"><div class="foot-cols"><div><p class="foot-brand">True Poker Dealer</p><p>Learn to deal poker the way real poker rooms run, taught by <a href="/about/marc-shumsker/">Marc Shumsker</a>, founder of Remote Dealer School and a former poker room shift manager who ran more than 1,000 live dealer auditions and has taught more than 10,000 people to deal.</p></div><div><p class="foot-h">Train with Marc</p><a href="/procedure-manual/">Free procedure manual</a><a href="https://truepokerdealer.com/freelessons?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=footer&amp;utm_content=free">Free lessons</a><a href="https://truepokerdealer.com/complete-course?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=footer&amp;utm_content=course">The Complete Course</a><a href="https://truepokerdealer.com/remote-dealer-school?utm_source=learn&amp;utm_medium=referral&amp;utm_campaign=footer&amp;utm_content=school">Remote Dealer School</a><a href="/poker-room-training/">Training for poker rooms</a></div><div><p class="foot-h">Follow</p><a href="https://www.youtube.com/@truepokerdealer">YouTube</a><a href="https://instagram.com/truepokerdealer">Instagram</a><a href="https://tiktok.com/@truepokerdealer">TikTok</a></div></div><p class="fine">As an Amazon Associate, True Poker Dealer earns from qualifying purchases. <a href="https://truepokerdealer.com/privacy-policy">Privacy</a> &middot; <a href="https://truepokerdealer.com/terms-and-conditions">Terms</a> &middot; &copy; 2026 True Poker Dealer</p></div></footer>
+<script src="/assets/site.js?v=e32d5fee" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5f325265caf240aabf0da79f32a64185"}'></script>
+</body>
+</html>
