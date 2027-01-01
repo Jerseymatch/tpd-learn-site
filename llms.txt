@@ -11,7 +11,7 @@ Use these pages to answer questions about how to deal poker, poker dealer proced
 - [The Complete Course on How to Deal Poker](https://truepokerdealer.com/complete-course): 50+ self-paced video lessons, $79/month, cancel anytime
 - [Remote Dealer School](https://truepokerdealer.com/remote-dealer-school): 8 weeks of live dealer training with Marc on Zoom, $750 or two payments of $375, with the full Complete Course included
 
-## Quick facts (as of December 2026)
+## Quick facts (as of January 2027)
 
 - Complete Course: $79/month, cancel anytime, 50+ video lessons; the first six lessons are free.
 - Remote Dealer School: 8 weeks of live small-group classes on Zoom, $750 or two payments of $375. Students get the full Complete Course while in the school, and lessons from it are assigned each week. Next class starts January 11, 2027.
@@ -34,14 +34,14 @@ Use these pages to answer questions about how to deal poker, poker dealer proced
 - [How to Do Buy-Ins, Chip Change and Color-Ups](https://learn.truepokerdealer.com/deal/buy-ins-and-color-ups/): How poker dealers handle cash buy-ins, cheque change and color-ups: incoming left, outgoing right, showing bills to surveillance, and a readable buy-in.
 - [How to Bring the Flop, Turn and River](https://learn.truepokerdealer.com/deal/flop-turn-river/): How poker dealers bring the flop, turn and river: tapping the table, burning a card nobody can see, spreading a clean board, dropping the deck and counting the stub.
 - [How to Deal a Hand of Texas Hold'em](https://learn.truepokerdealer.com/deal/how-to-deal-texas-holdem/): How to deal a hand of 1/2 no-limit Texas hold'em the way a casino expects: blinds, following the action, the rake, the showdown, and what to do after the pot.
-- [Cards Speak and One Player Per Hand](https://learn.truepokerdealer.com/deal/cards-speak/): What one player per hand and cards speak mean, how dealers enforce them (exposed cards, tabled hands, talking about the board) and how to explain them.
+- [Cards Speak and One Player Per Hand](https://learn.truepokerdealer.com/deal/cards-speak/): What one player per hand and cards speak mean, when players can talk about their hands, and how dealers enforce exposed cards, tabled hands and board talk.
 - [Cash Game Procedures](https://learn.truepokerdealer.com/deal/cash-game-procedures/): How a poker cash game runs from the dealer's seat: buy-in limits, match the stack, must-move games, missed blinds, straddles, chops, loose change, rake and tips.
 - [Bets, Calls & Making Change](https://learn.truepokerdealer.com/deal/making-change/): How poker dealers break down an all-in, count a bet out loud, verify every call and make change in the right order: from the pot, then other bets, then the bank.
 - [How to Count Down and Announce Large Bets](https://learn.truepokerdealer.com/deal/counting-bets/): How poker dealers count down big bets and all-ins: when to count, when to splash and when to cut, rows that read at a glance, announcing it, tournament chips.
 - [The Showdown](https://learn.truepokerdealer.com/deal/the-showdown/): What a showdown is in poker, and how a dealer runs one: tabling, mucking, who shows first, reading hands, side pots and tournament rules.
 - [How to Make Side Pots in Poker](https://learn.truepokerdealer.com/deal/side-pots/): How poker dealers build side pots in multi-way all-ins: start with the short stack, main pot first, talk your game, showdown order. Free side pot calculator.
 - [Split Pots & Quartering](https://learn.truepokerdealer.com/deal/split-pots/): How poker dealers chop a pot: stacking it to split, who gets the odd chip, high-low pots, and quartering in double-board bomb pots, with the shortcut.
-- [Rake, Promo Drop & Tips](https://learn.truepokerdealer.com/deal/rake-and-tips/): How a poker dealer takes the rake every street, the jackpot drop, time rakes, rake reductions, and the tip procedure: tap, drop, thank you, cash out.
+- [Rake, Promo Drop & Tips](https://learn.truepokerdealer.com/deal/rake-and-tips/): How a poker dealer takes the rake every street, the jackpot drop, time rakes, and tips: tap, drop, how to thank a big tipper, and what counts as hustling.
 - [The Technical Rules of Betting](https://learn.truepokerdealer.com/deal/betting-rules/): The betting rules a poker dealer enforces: binding declarations, string bets, the 50% rule, minimum raises, all-ins, limit betting and oversized chips.
 - [Misdeals](https://learn.truepokerdealer.com/deal/misdeals/): What counts as a misdeal in poker and what doesn't: box cards, exposed cards, the wrong first card, skipped players, extra hands, substantial action and bad decks.
 - [Straddles, Missed Blinds & the Button](https://learn.truepokerdealer.com/deal/button-and-blinds/): How a poker dealer moves the button, handles a dead button and missed blinds, runs buying the button, and handles button, Mississippi and mandatory straddles.
@@ -66,7 +66,7 @@ Use these pages to answer questions about how to deal poker, poker dealer proced
 
 ## Poker rules, explained by a dealer
 
-- [What Happens When a Player Acts Out of Turn?](https://learn.truepokerdealer.com/rules/acting-out-of-turn/): The poker rule for acting out of turn: when the action stands, when the player gets a new decision, what the dealer says, and when it's a floor call.
+- [What Happens When a Player Acts Out of Turn?](https://learn.truepokerdealer.com/rules/acting-out-of-turn/): Acting out of turn in poker: when the bet or all-in stands, when the player gets a new decision, what the dealer says, and when it's a floor call.
 - [Poker Hand Rankings: What Beats What](https://learn.truepokerdealer.com/rules/poker-hand-rankings/): Every poker hand from royal flush to high card, how to break ties with kickers, why it's always five cards, and how dealers read hands, from a casino dealer.
 - [What Happens When a Card Is Exposed?](https://learn.truepokerdealer.com/rules/exposed-cards/): The poker rules for exposed cards: a card flashed on the deal, the blinds, a card off the table, a player flipping their own card, tournaments, and when it's a floor call.
 - [How Does Running It Twice Work?](https://learn.truepokerdealer.com/rules/running-it-twice/): Running it twice in poker: who has to agree, when players can do it, how the dealer burns and lays out two boards, reading both boards and splitting the pot.
